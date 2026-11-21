@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# Le site est composé de Formic.dc.html (FR) et Formic EN.dc.html (EN) ; la racine renvoie vers la version FR.
+[[redirects]]
+  from = "/"
+  to = "/Formic.dc.html"
+  status = 200

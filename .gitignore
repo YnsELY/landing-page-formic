@@ -1,0 +1,9 @@
+# Liste blanche : seuls les fichiers du site sont versionnés.
+*
+!.gitignore
+!Formic.dc.html
+!Formic EN.dc.html
+!support.js
+!netlify.toml
+!assets/
+!assets/**

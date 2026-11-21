@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Formic — Des modèles compacts, une IA accessible et souveraine · Ulycorp</title>
+<meta name="description" content="Formic V1 : Qwen 3.8 27B en 9,97 Go, KL de 0,0596, quantification Lumen et moteur d’inférence dédié. Résultats et feuille de route vers Formic V2.">
+<meta name="theme-color" content="#F2ECE0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#161012;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:#C4F04D}
+::selection{background:#C4F04D;color:#1B1416}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3px}
+@keyframes walk4{from{background-position:0 0}to{background-position:133.333% 0}}
+@keyframes twitch{0%,78%{background-position:0 0}78.01%,88%{background-position:100% 0}88.01%,100%{background-position:0 0}}
+@keyframes antIn{from{transform:translateX(2.4em)}to{transform:translateX(0)}}
+@keyframes march{from{left:104%}to{left:-14%}}
+@keyframes hopA{0%{transform:translateY(0)}35%{transform:translateY(-.1em)}70%,100%{transform:translateY(0)}}
+@keyframes hopB{0%{transform:translateY(0)}35%{transform:translateY(-.1em)}70%,100%{transform:translateY(0)}}
+@keyframes lane{from{left:0}to{left:calc(100% - 72px)}}
+@keyframes packetUp{0%{transform:translateY(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(-56px);opacity:0}}
+@keyframes msg{from{left:6%}to{left:80%}}
+@keyframes tread{from{background-position:0 0}to{background-position:-32px 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dig1{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-26px,-22px);opacity:0}}
+@keyframes dig2{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-34px,-6px);opacity:0}}
+@keyframes dig3{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-18px,-34px);opacity:0}}
+@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="font-family:'Schibsted Grotesk',system-ui,sans-serif; color:#1B1416; background:#F2ECE0; overflow-x:clip">
+
+<a href="#results" style="position:absolute; left:-9999px; top:0">Aller au contenu</a>
+
+<nav aria-label="Principal" style="position:fixed; top:12px; left:12px; right:12px; z-index:50; display:flex; justify-content:center; pointer-events:none">
+  <div style="pointer-events:auto; width:100%; max-width:1240px; display:flex; align-items:center; gap:20px; background:#F2ECE0; padding:8px 10px 8px 14px; box-shadow:0 0 0 2px #1B1416; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">
+    <a href="#top" aria-label="Formic, retour en haut" style="display:flex; align-items:center; gap:10px; text-decoration:none">
+      <img src="assets/ant-front.png" alt="" width="36" height="32" style="image-rendering:pixelated; display:block">
+      <span style="font-weight:900; font-size:21px; letter-spacing:-.04em">Formic</span>
+    </a>
+    <div style="display:{{navLinksDisplay}}; gap:2px; margin-left:8px; flex:1; min-width:0">
+      <sc-for list="{{navItems}}" as="n" hint-placeholder-count="6">
+        <a href="{{n.href}}" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; padding:6px 9px; white-space:nowrap; background:{{n.bg}}">{{n.label}}</a>
+      </sc-for>
+    </div>
+    <div style="flex:1; display:{{navSpacerDisplay}}"></div>
+    <span style="display:{{labelDisplay}}; font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.02em; color:#4A3B3A; white-space:nowrap">{{layerLabel}}</span>
+    <a href="Formic EN.dc.html" hreflang="en" aria-label="English version" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:700; font-size:13px; text-decoration:none; box-shadow:inset 0 0 0 2px #1B1416; padding:5px 8px; white-space:nowrap">EN</a>
+    <a href="https://ulycorp.com/" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; text-transform:uppercase; text-decoration:none; background:#1B1416; color:#F2ECE0; padding:7px 10px; white-space:nowrap">Ulycorp ↗</a>
+  </div>
+</nav>
+
+<header id="top" data-screen-label="00 Surface" style="position:relative; min-height:100vh; box-sizing:border-box; display:flex; flex-direction:column; background:#F2ECE0; overflow:hidden">
+  <div style="flex:1; display:flex; flex-direction:column; width:100%; max-width:1440px; box-sizing:border-box; margin:0 auto; padding:120px clamp(44px,9vw,140px) 0">
+    <div style="display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A">
+      <span>Modèle d’IA développé par Ulycorp</span>
+      <span style="background:#C4F04D; color:#1B1416; padding:3px 7px">V1 bientôt disponible sur Hugging Face</span>
+    </div>
+    <div style="position:relative; align-self:flex-start; margin-top:7vh; font-size:clamp(104px,21.5vw,350px)">
+      <h1 style="margin:0; font-size:1em; font-weight:900; line-height:.82; letter-spacing:-.065em">Formic</h1>
+      <button onClick="{{heroAntClick}}" aria-label="Dire bonjour à la fourmi Formic" style="position:absolute; left:1.14em; top:-.058em; width:.52em; height:.3033em; padding:0; border:0; background:none; cursor:pointer">
+        <span style="display:block; width:100%; height:100%; animation:{{hopAnim}}">
+          <span style="display:block; width:100%; height:100%; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated"></span>
+        </span>
+        <sc-if value="{{bubbleOn}}" hint-placeholder-val="{{false}}">
+          <span role="status" style="position:absolute; bottom:100%; left:45%; margin-bottom:14px; width:max-content; max-width:min(300px,64vw); text-align:left; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:14px; line-height:1.35; letter-spacing:.02em; background:#1B1416; color:#F2ECE0; padding:9px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">{{bubbleText}}</span>
+        </sc-if>
+      </button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:28px 72px; margin-top:6vh; align-items:end">
+      <p style="margin:0; font-size:clamp(30px,3.4vw,48px); font-weight:800; line-height:1.02; letter-spacing:-.035em; text-wrap:balance">Des modèles compacts, une IA accessible et souveraine.</p>
+      <div style="display:flex; flex-direction:column; gap:14px; max-width:48ch">
+        <p style="margin:0; font-size:18px; line-height:1.5; color:#2E2426; text-wrap:pretty">Formic est notre programme de développement de modèles d’intelligence artificielle chez Ulycorp. Notre objectif est de réunir qualité, rapidité et maîtrise des coûts, pour rendre la souveraineté accessible aussi bien dans les entreprises que par les particuliers.</p>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A3B3A; text-wrap:pretty">Avec Formic V1, nous avons construit une première version basée sur Qwen 3.8 27B, en développant notre propre recette de quantification et notre propre moteur d’inférence. Elle constitue la fondation technique des prochaines générations de Formic.</p>
+      </div>
+    </div>
+    <div style="flex:1; min-height:90px"></div>
+    <a href="#results" style="align-self:flex-end; display:flex; gap:10px; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; margin-bottom:20px">Descendre <span style="display:inline-block; animation:bob 1.2s steps(2) infinite">↓</span></a>
+  </div>
+  <div aria-hidden="true" style="position:relative; height:42px">
+    <div style="position:absolute; bottom:0; width:72px; height:42px; animation:march 28s linear infinite; animation-delay:-4s">
+      <div style="position:relative; width:72px; height:42px; transform:scaleX(-1)">
+        <div style="position:absolute; left:2px; top:-9px; width:46px; height:25px; background:url(assets/leaf.png) 0 0/100% 100% no-repeat; image-rendering:pixelated; z-index:1"></div>
+        <div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .4s steps(4) infinite"></div>
+      </div>
+    </div>
+    <div style="position:absolute; bottom:0; width:72px; height:42px; animation:march 28s linear infinite; animation-delay:-13s">
+      <div style="position:relative; width:72px; height:42px; transform:scaleX(-1)">
+        <div style="position:absolute; left:2px; top:-9px; width:46px; height:25px; background:url(assets/leaf.png) 0 0/100% 100% no-repeat; image-rendering:pixelated; z-index:1"></div>
+        <div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .4s steps(4) infinite"></div>
+      </div>
+    </div>
+    <div style="position:absolute; bottom:0; width:72px; height:42px; animation:march 28s linear infinite; animation-delay:-21s">
+      <div style="width:72px; height:42px; transform:scaleX(-1); background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .4s steps(4) infinite"></div>
+    </div>
+  </div>
+</header>
+
+<main id="colony" style="position:relative">
+
+<section id="results" data-screen-label="01 Results" style="position:relative; background:#E7D5B1 url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; padding:clamp(80px,10vw,140px) clamp(44px,9vw,140px)">
+  <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
+    <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
+      <span style="background:#1B1416; color:#E7D5B1; padding:4px 8px">Couche 01</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">Formic V1 · Résultats</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:48px 64px; margin-top:28px; align-items:center">
+      <div>
+        <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">27 milliards de paramètres, portés en moins de 10 Go.</h2>
+        <p style="margin:28px 0 0; font-size:18px; line-height:1.55; max-width:46ch; color:#1B1416; background:#F2ECE0; padding:18px 22px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px)); text-wrap:pretty">Une fourmi porte plusieurs fois son poids. Formic V1 porte Qwen 3.8 27B en 9,97 Go, vision et MTP inclus. Cette version est finalisée et testée.</p>
+      </div>
+      <div style="position:relative; height:360px; background:#F2ECE0; overflow:hidden; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <div style="position:absolute; top:20px; left:24px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A">Fig. 01 — La charge</div>
+        <div style="position:absolute; left:50%; bottom:66px; width:216px; height:126px; margin-left:-108px">
+          <div style="position:absolute; left:16px; bottom:66px; width:104px; height:56px; z-index:1">
+            <div style="width:104px; height:56px; background:url(assets/leaf.png) 0 0/100% 100% no-repeat; image-rendering:pixelated"></div>
+            <div style="position:absolute; left:10px; bottom:100%; margin-bottom:12px; display:flex; flex-direction:column; gap:3px; background:#1B1416; color:#F2ECE0; padding:9px 13px; white-space:nowrap"><span style="font-size:15px; font-weight:700">Qwen 3.8 27B</span><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#C4F04D">→ 9,97 Go</span></div>
+          </div>
+          <div style="width:216px; height:126px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .6s steps(4) infinite"></div>
+        </div>
+        <div style="position:absolute; left:0; right:0; bottom:58px; height:8px; background:repeating-linear-gradient(90deg,#1B1416 0 16px,#B9A98C 16px 32px); image-rendering:pixelated; animation:tread .6s linear infinite"></div>
+        <div style="position:absolute; left:24px; right:24px; bottom:20px; display:flex; justify-content:space-between; font-family:'Geist Mono',monospace; font-size:12px; color:#4A3B3A"><span>vision ✓</span><span>MTP ✓</span><span>&lt; 10 Go ✓</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:16px; margin-top:clamp(64px,8vw,110px)">
+      <div style="background:#F2ECE0; padding:24px 26px 22px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase">Divergence KL</div>
+        <div style="font-size:clamp(56px,6.4vw,92px); font-weight:900; letter-spacing:-.05em; line-height:1; margin-top:10px">0,0596</div>
+        <p style="margin:12px 0 0; font-size:15px; line-height:1.5; color:#2E2426; max-width:32ch">Fidélité au modèle d’origine. Plus c’est bas, plus c’est proche.</p>
+      </div>
+      <div style="background:#F2ECE0; padding:24px 26px 22px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase">Taille</div>
+        <div style="font-size:clamp(56px,6.4vw,92px); font-weight:900; letter-spacing:-.05em; line-height:1; margin-top:10px">9,97<span style="font-size:.42em; letter-spacing:-.02em"> Go</span></div>
+        <p style="margin:12px 0 0; font-size:15px; line-height:1.5; color:#2E2426; max-width:32ch">Moins de 10 Go, avec la vision et le MTP inclus.</p>
+      </div>
+      <div style="background:#F2ECE0; padding:24px 26px 22px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase">Débit</div>
+        <div style="font-size:clamp(56px,6.4vw,92px); font-weight:900; letter-spacing:-.05em; line-height:1; margin-top:10px">64,39<span style="font-size:.42em; letter-spacing:-.02em"> tok/s</span></div>
+        <p style="margin:12px 0 0; font-size:15px; line-height:1.5; color:#2E2426; max-width:32ch">Sur RTX 3090 24 Go ; 27 tok/s sur RTX 3080 Ti 12 Go.</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:40px 64px; margin-top:clamp(64px,8vw,110px); align-items:start">
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:52ch; box-sizing:border-box; background:#F2ECE0; padding:28px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <h3 style="margin:0; font-size:clamp(28px,2.8vw,38px); font-weight:800; line-height:1.02; letter-spacing:-.035em">La KL la plus faible parmi les versions quantifiées de moins de 10 Go.</h3>
+        <p style="margin:0; font-size:16px; line-height:1.55; color:#2E2426; text-wrap:pretty">La divergence KL mesure l’écart entre les distributions de probabilités du modèle quantifié et du modèle d’origine. Plus cette valeur est faible, plus la quantification préserve son comportement.</p>
+        <p style="margin:0; font-size:16px; line-height:1.55; color:#2E2426; text-wrap:pretty">Dans notre évaluation directe sur les mêmes fenêtres, la KL de Formic V1 est environ 31 % plus faible que celle d’Arki05 2.82 bpw et 50 % plus faible que celle d’Axolotl XQD Q2. L’accord avec le modèle de référence sur le token le plus probable atteint 90,53 %.</p>
+      </div>
+      <figure data-io="kl" style="margin:0; background:#F2ECE0; padding:28px clamp(16px,3vw,32px) 24px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <figcaption style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A; margin-bottom:18px"><span>Qwen 3.8 27B quantifié · moins de 10 Go</span><span>KL ↓ plus bas = mieux</span></figcaption>
+        <div role="table" aria-label="Classement KL des versions quantifiées de moins de 10 Go" style="display:flex; flex-direction:column; gap:{{klListGap}}">
+          <sc-for list="{{klRows}}" as="r" hint-placeholder-count="10">
+            <div role="row" style="display:grid; grid-template-columns:{{klCols}}; gap:{{klGap}}; align-items:center; font-size:{{klFs}}; padding:{{klPad}}; background:{{r.rowBg}}">
+              <span role="cell" style="grid-column:1; grid-row:1; font-family:'Geist Mono',monospace; font-size:12px; color:#4A3B3A">{{r.rank}}</span>
+              <span role="cell" style="grid-column:2; grid-row:1; font-weight:{{r.weight}}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{r.name}}</span>
+              <span aria-hidden="true" style="grid-column:{{klBarCol}}; grid-row:{{klBarRow}}; height:{{klBarH}}; position:relative; background:{{klTrack}}">
+                <span style="position:absolute; left:0; top:0; bottom:0; width:{{r.w}}; background:{{r.bar}}; box-shadow:{{r.ring}}; transition:width 1.1s cubic-bezier(.2,.7,.2,1); transition-delay:{{r.delay}}"></span>
+              </span>
+              <span role="cell" style="grid-column:{{klValCol}}; grid-row:1; font-family:'Geist Mono',monospace; font-size:{{klValFs}}; text-align:right; font-weight:{{r.weight}}">{{r.kl}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <a href="https://ulycorp.com/assets/formic-v1-kl-comparison.jpg" style="display:inline-block; margin-top:20px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase">Ouvrir la comparaison en grand ↗</a>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="lumen" data-screen-label="02 Lumen" style="position:relative; background:#D6A964 url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; padding:clamp(100px,11vw,160px) clamp(44px,9vw,140px) clamp(80px,10vw,140px)">
+  <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; display:flex; align-items:flex-start; pointer-events:none">
+    <sc-for list="{{edgeLumen}}" as="c" hint-placeholder-count="0"><div style="flex:1; height:{{c.h}}px; background:#E7D5B1"></div></sc-for>
+  </div>
+  <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
+    <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
+      <span style="background:#1B1416; color:#D6A964; padding:4px 8px">Couche 02</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">Quantification</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:32px 64px; margin-top:28px; align-items:start">
+      <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Lumen, notre propre méthode de quantification.</h2>
+      <div style="display:flex; flex-direction:column; gap:16px; max-width:56ch; box-sizing:border-box; background:#F2ECE0; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <p style="margin:0; font-size:17px; line-height:1.55; text-wrap:pretty">Quantifier un modèle consiste à réduire la place nécessaire pour représenter ses poids. Toute la difficulté est de le faire en limitant les perturbations introduites dans ses calculs.</p>
+        <p style="margin:0; font-size:17px; line-height:1.55; text-wrap:pretty">Elle s’appuie sur le réseau mathématique E8 pour représenter les poids par groupes. Un mécanisme de compensation prend en compte les erreurs introduites au fil de la quantification, afin de limiter leur effet sur les sorties du modèle. La méthode progresse couche par couche, en tenant compte du comportement du réseau déjà partiellement quantifié.</p>
+      </div>
+    </div>
+
+    <figure data-io="lumen" role="img" aria-label="Une même image réduite à quelques nuances, sans puis avec compensation de l’erreur." style="margin:clamp(48px,6vw,80px) 0 0; background:#F2ECE0; padding:clamp(18px,3vw,32px); clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; align-items:center">
+        <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A">Fig. 02 — La compensation, expliquée avec une image</span>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+          <span style="font-size:13px; font-weight:700">Nuances autorisées</span>
+          <div style="display:flex; box-shadow:inset 0 0 0 2px #1B1416">
+            <sc-for list="{{lumenLevels}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="font-family:'Geist Mono',monospace; font-size:14px; font-weight:700; min-width:44px; padding:8px 12px; border:0; cursor:pointer; background:{{o.bg}}; color:{{o.fg}}">{{o.n}}</button></sc-for>
+          </div>
+        </div>
+      </div>
+      <p style="margin:14px 0 0; font-size:17px; line-height:1.5; max-width:64ch; color:#1B1416; text-wrap:pretty">Quantifier, c’est garder moins de nuances pour prendre moins de place. Une image le montre mieux que des chiffres : chaque pixel est un nombre, comme chaque poids d’un modèle.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:16px; margin-top:22px">
+        <div style="display:flex; flex-direction:column; gap:10px; background:#FBF7EE; padding:12px; box-shadow:inset 0 0 0 2px rgba(27,20,22,.18)">
+          <canvas ref="{{lumenSrcRef}}" width="120" height="80" style="display:block; width:100%; aspect-ratio:3/2; image-rendering:pixelated"></canvas>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap"><span style="font-size:15px; font-weight:800">Original</span><span style="font-family:'Geist Mono',monospace; font-size:12px; background:#E6DDC9; padding:2px 6px">Toutes les nuances</span></div>
+          <p style="margin:0; font-size:14px; line-height:1.45; color:#2E2426; text-wrap:pretty">Lourd à stocker.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; background:#FBF7EE; padding:12px; box-shadow:inset 0 0 0 2px rgba(27,20,22,.18)">
+          <canvas ref="{{lumenNoRef}}" width="120" height="80" style="display:block; width:100%; aspect-ratio:3/2; image-rendering:pixelated"></canvas>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap"><span style="font-size:15px; font-weight:800">Arrondi sans compensation</span><span style="font-family:'Geist Mono',monospace; font-size:12px; background:#E6DDC9; padding:2px 6px">{{lumenBits}}</span></div>
+          <p style="margin:0; font-size:14px; line-height:1.45; color:#2E2426; text-wrap:pretty">Chaque pixel est arrondi seul. Les petites erreurs s’accumulent : les dégradés deviennent des aplats, les détails disparaissent.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; background:#FBF7EE; padding:12px; box-shadow:inset 0 0 0 2px #1B1416">
+          <canvas ref="{{lumenYesRef}}" width="120" height="80" style="display:block; width:100%; aspect-ratio:3/2; image-rendering:pixelated"></canvas>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap"><span style="font-size:15px; font-weight:800">Arrondi avec compensation · Lumen</span><span style="font-family:'Geist Mono',monospace; font-size:12px; background:#C4F04D; padding:2px 6px">{{lumenBits}}</span></div>
+          <p style="margin:0; font-size:14px; line-height:1.45; color:#2E2426; text-wrap:pretty">L’erreur de chaque pixel est reportée sur ses voisins. Même nombre de nuances, même poids, mais l’image reste fidèle.</p>
+        </div>
+      </div>
+      <p style="margin:20px 0 0; font-size:16px; font-weight:700; line-height:1.5; max-width:70ch; text-wrap:pretty">Lumen applique ce principe aux 27 milliards de poids de Formic V1 : chaque poids est arrondi, et son erreur est compensée par les poids suivants. Le modèle tient dans 9,97 Go et reste proche de l’original.</p>
+    </figure>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; margin-top:clamp(56px,7vw,96px)">
+      <div style="background:#F2ECE0; padding:24px 26px 26px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:28px">01</div>
+        <p style="margin:12px 0 0; font-size:20px; font-weight:700; line-height:1.2; letter-spacing:-.02em; max-width:22ch">Représenter les poids par groupes sur le réseau E8.</p>
+      </div>
+      <div style="background:#F2ECE0; padding:24px 26px 26px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:28px">02</div>
+        <p style="margin:12px 0 0; font-size:20px; font-weight:700; line-height:1.2; letter-spacing:-.02em; max-width:22ch">Compenser les erreurs à mesure que la quantification progresse.</p>
+      </div>
+      <div style="background:#F2ECE0; padding:24px 26px 26px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:28px">03</div>
+        <p style="margin:12px 0 0; font-size:20px; font-weight:700; line-height:1.2; letter-spacing:-.02em; max-width:22ch">Calibrer sur des données variées, proches des usages du modèle.</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:40px 64px; margin-top:clamp(56px,7vw,96px); align-items:start">
+      <div style="background:#F2ECE0; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:16px">Calibration</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <sc-for list="{{calib}}" as="c" hint-placeholder-count="6">
+            <span style="font-family:'Geist Mono',monospace; font-size:14px; background:#E7D5B1; padding:8px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">{{c}}</span>
+          </sc-for>
+        </div>
+        <p style="margin:24px 0 0; font-size:15px; line-height:1.55; max-width:48ch; text-wrap:pretty">Formic V1 conserve l’architecture du modèle de base. Ses résultats proviennent de notre travail de quantification et d’optimisation de l’inférence, sans distillation ni post-entraînement supplémentaire.</p>
+      </div>
+      <blockquote style="margin:0; display:flex; flex-wrap:wrap; gap:12px 20px; align-items:flex-start; background:#F2ECE0; padding:28px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <span style="flex:none; font-size:clamp(56px,6vw,84px); font-weight:900; letter-spacing:-.05em; line-height:.9"><span style="margin-right:.1em">−</span>11,6 %</span>
+        <span style="font-size:19px; font-weight:600; line-height:1.35; letter-spacing:-.01em; padding-top:6px; flex:1 1 200px; text-wrap:pretty">L’enrichissement de la calibration a permis de réduire la KL de 11,6 % sur le protocole public, à taille égale.</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="engine" data-screen-label="03 Engine" style="position:relative; background:#B8714A url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; padding:clamp(100px,11vw,160px) clamp(44px,9vw,140px) clamp(80px,10vw,140px)">
+  <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; display:flex; align-items:flex-start; pointer-events:none">
+    <sc-for list="{{edgeEngine}}" as="c" hint-placeholder-count="0"><div style="flex:1; height:{{c.h}}px; background:#D6A964"></div></sc-for>
+  </div>
+  <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
+    <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
+      <span style="background:#1B1416; color:#B8714A; padding:4px 8px">Couche 03</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">Moteur · C++ et CUDA</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:32px 64px; margin-top:28px; align-items:start">
+      <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Un moteur d’inférence conçu avec le modèle.</h2>
+      <p style="margin:0; font-size:17px; line-height:1.55; max-width:52ch; box-sizing:border-box; background:#F2ECE0; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px)); text-wrap:pretty">Pour transformer cette compression en performances utilisables, nous avons développé notre propre moteur d’inférence en C++ et CUDA. La quantification et le moteur sont développés ensemble, ce qui permet d’ajuster le compromis entre mémoire utilisée, vitesse et fidélité, notamment sur des cartes de 12 et 24 Go.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:20px; margin-top:clamp(48px,6vw,80px)">
+      <article data-io="lanes" style="background:#F2ECE0; padding:28px clamp(18px,3vw,32px); display:flex; flex-direction:column; gap:18px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#1B1416; color:#F2ECE0; padding:4px 8px">CPU</span>
+          <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#1B1416; color:#F2ECE0; padding:4px 8px">NVIDIA</span>
+        </div>
+        <h3 style="margin:0; font-size:30px; font-weight:800; letter-spacing:-.035em; line-height:1">Adapter l’exécution</h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#2E2426; text-wrap:pretty">Le moteur peut exécuter Formic sur CPU et GPU NVIDIA. Il adapte la représentation des poids aux ressources disponibles et optimise les opérations du réseau pour réduire le temps de génération.</p>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:6px">
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:10px; font-family:'Geist Mono',monospace; font-size:12px; margin-bottom:6px"><span>RTX 3090 · 24 Go</span><span><b>64,39</b> tok/s</span></div>
+            <div style="position:relative; height:48px; background:#E7D5B1; overflow:hidden">
+              <div style="position:absolute; bottom:0; width:72px; height:42px; animation:lane 5s linear infinite">
+                <div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .32s steps(4) infinite"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:10px; font-family:'Geist Mono',monospace; font-size:12px; margin-bottom:6px"><span>RTX 3080 Ti · 12 Go</span><span><b>27</b> tok/s</span></div>
+            <div style="position:relative; height:48px; background:#E7D5B1; overflow:hidden">
+              <div style="position:absolute; bottom:0; width:72px; height:42px; animation:lane 11.92s linear infinite">
+                <div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .76s steps(4) infinite"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:'Geist Mono',monospace; font-size:12px; color:#4A3B3A; border-top:2px solid #1B1416; padding-top:10px">
+            <span>Tokens depuis votre arrivée</span>
+            <span>3090 <b ref="{{c3090Ref}}" style="color:#1B1416">0</b> · 3080 Ti <b ref="{{c3080Ref}}" style="color:#1B1416">0</b></span>
+          </div>
+          <p style="margin:0; font-size:12px; color:#4A3B3A">La vitesse des fourmis et les compteurs sont simulés au débit mesuré.</p>
+        </div>
+      </article>
+
+      <article data-io="mtp" style="background:#F2ECE0; padding:28px clamp(18px,3vw,32px); display:flex; flex-direction:column; gap:18px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+        <div style="display:flex; gap:8px"><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#C4F04D; color:#1B1416; padding:4px 8px">MTP</span></div>
+        <h3 style="margin:0; font-size:30px; font-weight:800; letter-spacing:-.035em; line-height:1">Accélérer la génération</h3>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#2E2426; text-wrap:pretty">Le moteur exploite le MTP pour proposer plusieurs tokens à l’avance. Le modèle vérifie ces propositions avant leur acceptation : lorsque plusieurs sont validées, la génération avance plus rapidement.</p>
+        <div aria-live="off" style="min-height:150px; background:#E7D5B1; padding:16px; display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start">
+          <sc-for list="{{mtpTokens}}" as="t" hint-placeholder-count="0">
+            <span style="font-family:'Geist Mono',monospace; font-size:14px; line-height:1; padding:6px 8px; background:{{t.bg}}; color:{{t.fg}}; box-shadow:{{t.ring}}; text-decoration:{{t.td}}; opacity:{{t.op}}; transition:background .2s, opacity .2s">{{t.t}}</span>
+          </sc-for>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-family:'Geist Mono',monospace; font-size:12px; color:#2E2426">
+          <span>{{mtpInfo}}</span>
+          <span style="display:flex; gap:12px; flex-wrap:wrap">
+            <span style="display:flex; gap:6px; align-items:center"><i style="width:10px; height:10px; box-shadow:inset 0 0 0 2px #1B1416"></i>proposé</span>
+            <span style="display:flex; gap:6px; align-items:center"><i style="width:10px; height:10px; background:#C4F04D; box-shadow:inset 0 0 0 1px #1B1416"></i>accepté</span>
+            <span style="display:flex; gap:6px; align-items:center"><i style="width:10px; height:10px; background:#1B1416"></i>modèle</span>
+          </span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="chain" data-screen-label="04 Chain" style="position:relative; background:#8C5A3C url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; color:#F2ECE0; padding:clamp(100px,11vw,160px) clamp(44px,9vw,140px) clamp(80px,10vw,140px)">
+  <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; display:flex; align-items:flex-start; pointer-events:none">
+    <sc-for list="{{edgeCastes}}" as="c" hint-placeholder-count="0"><div style="flex:1; height:{{c.h}}px; background:#B8714A"></div></sc-for>
+  </div>
+  <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
+    <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
+      <span style="background:#F2ECE0; color:#8C5A3C; padding:4px 8px">Couche 04</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">Du modèle au produit</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:32px 64px; margin-top:28px; align-items:start">
+      <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Une colonie, une chaîne.</h2>
+      <p style="margin:0; font-size:18px; line-height:1.55; max-width:52ch; box-sizing:border-box; background:#F2ECE0; color:#1B1416; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px)); text-wrap:pretty">Pour Ulycorp, cette maîtrise de la chaîne technique ouvre une possibilité concrète : adapter des modèles ouverts, les optimiser, les déployer et les intégrer dans nos produits, notamment Yoovi et Uly.</p>
+    </div>
+    <div style="margin-top:clamp(48px,6vw,80px)">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:16px; color:#1B1416">
+        <sc-for list="{{chain}}" as="c" hint-placeholder-count="4">
+          <article style="background:#F2ECE0; padding:26px 24px 28px; display:flex; flex-direction:column; gap:12px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+            <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A">{{c.n}} · {{c.k}}</span>
+            <h3 style="margin:0; font-size:26px; font-weight:900; letter-spacing:-.04em; line-height:1">{{c.t}}</h3>
+            <p style="margin:0; font-size:15px; line-height:1.55; color:#2E2426; text-wrap:pretty">{{c.b}}</p>
+          </article>
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="position:relative; height:76px; margin-top:16px; background:#F2ECE0; box-shadow:inset 0 4px 0 rgba(27,20,22,.14),inset 0 -4px 0 rgba(27,20,22,.14); overflow:hidden">
+        <div style="position:absolute; bottom:6px; width:72px; height:42px; animation:lane 16s linear infinite; animation-delay:0s"><div style="position:relative; width:72px; height:42px"><div style="position:absolute; left:2px; top:-9px; width:46px; height:25px; background:url(assets/leaf.png) 0 0/100% 100% no-repeat; image-rendering:pixelated; z-index:1"></div><div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .45s steps(4) infinite"></div></div></div>
+        <div style="display:{{antExtraDisplay}}; position:absolute; bottom:6px; width:72px; height:42px; animation:lane 16s linear infinite; animation-delay:-4s"><div style="position:relative; width:72px; height:42px"><div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .45s steps(4) infinite"></div></div></div>
+        <div style="position:absolute; bottom:6px; width:72px; height:42px; animation:lane 16s linear infinite; animation-delay:-8s"><div style="position:relative; width:72px; height:42px"><div style="position:absolute; left:2px; top:-9px; width:46px; height:25px; background:url(assets/leaf.png) 0 0/100% 100% no-repeat; image-rendering:pixelated; z-index:1"></div><div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .45s steps(4) infinite"></div></div></div>
+        <div style="display:{{antExtraDisplay}}; position:absolute; bottom:6px; width:72px; height:42px; animation:lane 16s linear infinite; animation-delay:-12s"><div style="position:relative; width:72px; height:42px"><div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .45s steps(4) infinite"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="uly" data-screen-label="05 Uly x Formic" style="position:relative; background:#5B3B2C url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; color:#F2ECE0; padding:clamp(100px,11vw,160px) clamp(44px,9vw,140px) clamp(80px,10vw,140px)">
+  <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; display:flex; align-items:flex-start; pointer-events:none">
+    <sc-for list="{{edgeUly}}" as="c" hint-placeholder-count="0"><div style="flex:1; height:{{c.h}}px; background:#8C5A3C"></div></sc-for>
+  </div>
+  <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
+    <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
+      <span style="background:#F2ECE0; color:#5B3B2C; padding:4px 8px">Couche 05</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">Écosystème</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:32px 64px; margin-top:28px; align-items:start">
+      <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; display:flex; flex-wrap:wrap; align-items:center; gap:0 .2em">
+        <span style="display:inline-block; width:.78em; height:.78em; border-radius:50%; background:radial-gradient(circle at 36% 30%,#9FD8FF 0%,#1E7BFF 50%,#0A4FC2 100%); box-shadow:0 0 30px #1E7BFF88; position:relative; flex:none" aria-hidden="true">
+          <i style="position:absolute; left:31%; top:34%; width:11%; height:26%; border-radius:99px; background:#F4FCFF; box-shadow:0 0 8px #CFF4FF"></i>
+          <i style="position:absolute; right:31%; top:34%; width:11%; height:26%; border-radius:99px; background:#F4FCFF; box-shadow:0 0 8px #CFF4FF"></i>
+        </span>
+        <span>Uly</span><span style="font-weight:400">×</span><span>Formic</span>
+      </h2>
+      <div style="display:flex; flex-direction:column; gap:16px; max-width:52ch">
+        <p style="margin:0; font-size:18px; line-height:1.55; text-wrap:pretty">Uly est le harnais d’agents d’Ulycorp. Il est conçu pour le code et le développement logiciel, mais aussi pour tout autre type de travail : il s’adapte à tous les domaines. Uly fournit l’environnement de travail et l’organisation des agents. Formic apporte une base de modèles que nous pouvons optimiser et faire évoluer pour ces usages.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <span style="font-size:14px; font-weight:700; background:#F2ECE0; color:#1B1416; padding:8px 12px">Uly Code · développement logiciel</span>
+          <span style="font-size:14px; font-weight:700; background:#F2ECE0; color:#1B1416; padding:8px 12px">Uly Work · tout autre type de travail</span>
+        </div>
+      </div>
+    </div>
+
+    <figure data-io="uly" style="margin:clamp(48px,6vw,80px) 0 0; background:#F2ECE0; color:#1B1416; padding:24px clamp(10px,3vw,32px) 28px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+      <div style="padding:6px 0 4px">
+        <div style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:clamp(4px,1.4vw,12px)">
+          <div style="grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:12px; height:78px">
+            <div style="position:relative; width:56px; height:56px; border-radius:50%; background:radial-gradient(circle at 36% 30%,#9FD8FF 0%,#1E7BFF 50%,#0A4FC2 100%); box-shadow:0 0 22px #1E7BFF77; animation:floaty 3s ease-in-out infinite">
+              <i style="position:absolute; left:31%; top:34%; width:11%; height:26%; border-radius:99px; background:#F4FCFF"></i>
+              <i style="position:absolute; right:31%; top:34%; width:11%; height:26%; border-radius:99px; background:#F4FCFF"></i>
+              <i style="position:absolute; right:16%; top:10%; width:30%; height:16%; border-radius:50%; background:rgba(255,255,255,.55); transform:rotate(30deg)"></i>
+            </div>
+            <span style="font-size:13px; font-weight:700; background:#fff; box-shadow:inset 0 0 0 2px #1E7BFF; color:#0A4FC2; padding:5px 9px">Orchestrateur</span>
+          </div>
+          <sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:6px">
+              <div style="position:relative; width:44px; height:44px; border-radius:50%; background:{{a.orb}}; box-shadow:{{a.glow}}; animation:floaty 3s ease-in-out infinite; animation-delay:{{a.delay}}">
+                <i style="position:absolute; left:30%; top:33%; width:12%; height:28%; border-radius:99px; background:#FFFFFF"></i>
+                <i style="position:absolute; right:30%; top:33%; width:12%; height:28%; border-radius:99px; background:#FFFFFF"></i>
+                <i style="position:absolute; right:15%; top:10%; width:30%; height:16%; border-radius:50%; background:rgba(255,255,255,.5); transform:rotate(30deg)"></i>
+              </div>
+              <div style="width:100%; box-sizing:border-box; height:70px; background:{{a.card}}; box-shadow:inset 0 0 0 2px {{a.c}}; border-radius:6px; padding:clamp(7px,2vw,12px); display:flex; flex-direction:column; gap:6px">
+                <i style="height:4px; width:70%; border-radius:2px; background:{{a.c}}"></i>
+                <i style="height:4px; width:90%; border-radius:2px; background:{{a.c}}; opacity:.5"></i>
+                <i style="height:4px; width:55%; border-radius:2px; background:{{a.c}}; opacity:.5"></i>
+              </div>
+              <span style="font-size:clamp(10px,2.9vw,13px); font-weight:700; color:{{a.d}}">{{a.name}}</span>
+            </div>
+          </sc-for>
+          <sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+            <div aria-hidden="true" style="position:relative; height:60px">
+              <i style="position:absolute; left:50%; top:4px; bottom:0; border-left:2px dotted #8C7B6A"></i>
+              <i style="position:absolute; left:50%; bottom:0; width:8px; height:8px; margin-left:-3px; background:#C4F04D; box-shadow:0 0 0 2px #1B1416; animation:packetUp 2.4s linear infinite; animation-delay:{{a.delay}}"></i>
+            </div>
+          </sc-for>
+          <div style="grid-column:1/-1; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:12px; background:#E7D5B1 url(assets/soil-tile.png) 0 0/192px; padding:12px 0 10px; box-shadow:0 -4px 0 #1B1416">
+            <sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+              <div style="width:49px; height:44px; max-width:100%; margin:0 auto; background:url(assets/ant-front-sheet.png) 0 0/200% 100% no-repeat; image-rendering:pixelated; animation:twitch 3.4s linear infinite; animation-delay:{{a.delay}}"></div>
+            </sc-for>
+            <div style="grid-column:1/-1; padding:10px 14px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.05em; text-transform:uppercase"><span>Formic · modèles optimisés</span><span>Uly · environnement et organisation ↑</span></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:32px 64px; margin-top:clamp(56px,7vw,96px); align-items:start">
+      <h3 style="margin:0; font-size:clamp(30px,3.4vw,46px); font-weight:900; line-height:.98; letter-spacing:-.045em; text-wrap:balance">Du développement logiciel au travail généraliste.</h3>
+      <div style="display:flex; flex-direction:column; gap:16px; max-width:50ch">
+        <p style="margin:0; font-size:17px; line-height:1.55; text-wrap:pretty">Les longues tâches agentiques et le développement logiciel occupent une place centrale dans notre vision. Ils demandent de conserver un objectif, de comprendre un environnement, d’utiliser des outils et de vérifier les résultats sur la durée.</p>
+        <p style="margin:0; font-size:17px; line-height:1.55; text-wrap:pretty">Nous voulons étendre ces capacités à des projets de tous domaines : recherche, analyse, préparation de documents et organisation du travail.</p>
+        <a href="https://ulycorp.com/article-uly" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-top:6px">À propos d’Uly ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" data-screen-label="06 Roadmap" style="position:relative; background:#2B1E19 url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; color:#F2ECE0; padding:clamp(100px,11vw,160px) clamp(44px,9vw,140px) clamp(80px,10vw,140px)">
+  <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; display:flex; align-items:flex-start; pointer-events:none">
+    <sc-for list="{{edgeRoad}}" as="c" hint-placeholder-count="0"><div style="flex:1; height:{{c.h}}px; background:#5B3B2C"></div></sc-for>
+  </div>
+  <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
+    <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
+      <span style="background:#C4F04D; color:#1B1416; padding:4px 8px">Couche 06</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">En construction</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:32px 64px; margin-top:28px; align-items:start">
+      <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Formic V2, une nouvelle base pour la suite.</h2>
+      <div style="display:flex; flex-direction:column; gap:16px; max-width:50ch">
+        <p style="margin:0; font-size:17px; line-height:1.55; text-wrap:pretty">L’annonce de Qwen 4 27B nous a conduits à repousser la sortie de Formic pour approfondir le travail sur notre algorithme de quantification et notre moteur d’inférence.</p>
+        <p style="margin:0; font-size:17px; line-height:1.55; text-wrap:pretty">Formic V1 nous donne aujourd’hui une recette fonctionnelle et mesurée, que nous prévoyons d’adapter à cette nouvelle base. Son efficacité sur Qwen 4 27B devra être confirmée par les évaluations correspondantes.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(56px,7vw,96px); display:flex; flex-direction:column; align-items:stretch">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:20px; color:#1B1416">
+        <article style="background:#F2ECE0; padding:28px; display:flex; flex-direction:column; gap:12px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+          <span style="align-self:flex-start; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#1B1416; color:#F2ECE0; padding:4px 8px">Finalisé</span>
+          <h3 style="margin:0; font-size:36px; font-weight:900; letter-spacing:-.045em; line-height:1">Formic V1</h3>
+          <p style="margin:0; font-size:15px; line-height:1.55; color:#2E2426">Qwen 3.8 27B · quantification Lumen · moteur d’inférence propre.</p>
+        </article>
+        <article style="position:relative; background:#F2ECE0; padding:28px 28px 84px; display:flex; flex-direction:column; gap:12px; overflow:hidden; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
+          <span style="align-self:flex-start; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#C4F04D; color:#1B1416; padding:4px 8px">En préparation</span>
+          <h3 style="margin:0; font-size:36px; font-weight:900; letter-spacing:-.045em; line-height:1">Formic V2</h3>
+          <p style="margin:0; font-size:15px; line-height:1.55; color:#2E2426; text-wrap:pretty">Sera construite sur Qwen 4 27B. Elle sera d’abord publiée sans distillation ni post-entraînement supplémentaire, comme une version fondée sur notre travail de quantification et d’optimisation de l’inférence, et constituera la base de développement de nos prochaines versions.</p>
+          <div aria-hidden="true" style="position:absolute; right:28px; bottom:14px; width:72px; height:42px">
+            <div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .5s steps(4) infinite"></div>
+            <i style="position:absolute; left:70px; top:24px; width:6px; height:6px; background:#8C5A3C; animation:dig1 .9s steps(6) infinite"></i>
+            <i style="position:absolute; left:70px; top:28px; width:4px; height:4px; background:#5B3B2C; animation:dig2 .9s steps(6) infinite; animation-delay:-.3s"></i>
+            <i style="position:absolute; left:70px; top:22px; width:4px; height:4px; background:#B8714A; animation:dig3 .9s steps(6) infinite; animation-delay:-.6s"></i>
+          </div>
+          <div aria-hidden="true" style="position:absolute; right:0; top:0; bottom:0; width:20px; background:#5B3B2C url(assets/soil-tile.png) 0 0/192px"></div>
+        </article>
+      </div>
+      <p style="margin:40px 0 0; font-size:17px; line-height:1.55; max-width:62ch; text-wrap:pretty">Les versions suivantes enrichiront progressivement cette fondation, avec des entraînements dédiés et plusieurs technologies issues de nos travaux de recherche. Notre ambition : des modèles capables de travailler longtemps sur un projet, de s’adapter à leur environnement et de coopérer efficacement.</p>
+
+      <div style="margin-top:48px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap">
+        <h3 style="margin:0; font-size:clamp(28px,3vw,40px); font-weight:900; letter-spacing:-.045em; line-height:1">Personnalisation, mémoire et coopération.</h3>
+        <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#C4F04D">Travaux de recherche</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:20px; margin-top:28px">
+        <sc-for list="{{future}}" as="f" hint-placeholder-count="3">
+          <article style="padding:26px; display:flex; flex-direction:column; gap:12px; background:#1F1512; border:2px dashed #8C7461">
+            <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; color:#C4F04D">{{f.n}}</span>
+            <h4 style="margin:0; font-size:26px; font-weight:900; letter-spacing:-.04em; line-height:1">{{f.name}}</h4>
+            <p style="margin:0; font-size:16px; font-weight:700; line-height:1.3">{{f.lead}}</p>
+            <p style="margin:0; font-size:14px; line-height:1.55; color:#D9CDBE; text-wrap:pretty">{{f.body}}</p>
+            <a href="{{f.href}}" style="margin-top:auto; padding-top:8px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase">Lire l’article ↗</a>
+          </article>
+        </sc-for>
+      </div>
+      <p style="margin:32px 0 0; font-size:14px; line-height:1.55; max-width:70ch; color:#D9CDBE; text-wrap:pretty">Ces intégrations constituent la feuille de route des versions suivantes. Elles seront développées et évaluées progressivement, avec la distillation et les post-entraînements prévus.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bedrock" data-screen-label="07 Bedrock" style="position:relative; background:#161012; color:#F2ECE0; padding:clamp(100px,11vw,160px) clamp(44px,9vw,140px) 40px">
+  <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; display:flex; align-items:flex-start; pointer-events:none">
+    <sc-for list="{{edgeBed}}" as="c" hint-placeholder-count="0"><div style="flex:1; height:{{c.h}}px; background:#2B1E19"></div></sc-for>
+  </div>
+  <div style="max-width:1160px; margin:0 auto">
+    <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
+      <span style="background:#F2ECE0; color:#161012; padding:4px 8px">Socle</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">L’enjeu</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:48px 64px; margin-top:28px; align-items:center">
+      <div>
+        <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Rendre la souveraineté accessible.</h2>
+        <p style="margin:28px 0 0; font-size:17px; line-height:1.55; max-width:50ch; color:#D9CDBE; text-wrap:pretty">Notre objectif est de construire une offre d’IA souveraine donnant aux utilisateurs davantage de maîtrise sur leur déploiement, leurs données et leurs coûts. Cette souveraineté doit être accessible dans la pratique : une installation simple, une utilisation claire et un coût compatible avec les moyens des PME et des particuliers.</p>
+        <p style="margin:16px 0 0; font-size:17px; line-height:1.55; max-width:50ch; color:#D9CDBE; text-wrap:pretty">Formic V1 apporte une première base concrète à ce projet. La suite consiste à réunir cette efficacité avec la personnalisation, la mémoire et la coopération nécessaires à une IA capable d’accompagner durablement le travail de chacun.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:24px">
+        <div style="width:196px; height:176px; background:url(assets/ant-front-sheet.png) 0 0/200% 100% no-repeat; image-rendering:pixelated; animation:twitch 2.6s linear infinite"></div>
+        <div style="width:150px; height:12px; background:#2B1E19"></div>
+      </div>
+    </div>
+    <p style="margin:clamp(56px,7vw,96px) 0 0; font-size:clamp(34px,5vw,72px); font-weight:900; letter-spacing:-.05em; line-height:.98; color:#C4F04D; text-wrap:balance">Une souveraineté plus accessible grâce à une installation simple et à moindre coût.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:40px">
+      <a href="https://ulycorp.com/#contact" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:14px; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; background:#C4F04D; color:#1B1416; padding:14px 18px">Contacter Ulycorp</a>
+      <a href="https://ulycorp.com/article-formic-link" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:14px; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; box-shadow:inset 0 0 0 2px #F2ECE0; padding:14px 18px">Lire : Formic-Link ↗</a>
+      <button onClick="{{toTop}}" style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:14px; letter-spacing:.04em; text-transform:uppercase; background:none; border:0; box-shadow:inset 0 0 0 2px #6E5446; padding:14px 18px; cursor:pointer">Retour à la surface ↑</button>
+    </div>
+    <footer style="margin-top:clamp(56px,7vw,96px); padding-top:20px; border-top:2px solid #3A2C26; display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; font-family:'Geist Mono',monospace; font-size:12px; color:#A8998A">
+      <span>Formic est un programme Ulycorp · © 2026 Ulycorp — France</span>
+      <span style="display:flex; gap:18px; flex-wrap:wrap"><a href="https://ulycorp.com/formic">Article d’origine</a><a href="https://ulycorp.com/#uly">Uly</a><a href="https://ulycorp.com/#yoovi">Yoovi</a><a href="https://ulycorp.com/#latcher">Latcher</a></span>
+    </footer>
+  </div>
+  <div ref="{{walkRef}}" aria-hidden="true" style="position:relative; margin:clamp(48px,6vw,80px) calc(-1 * clamp(44px,9vw,140px)) -40px; height:clamp(220px,40vw,340px); overflow:hidden; background:linear-gradient(#161012 0%,#1E1618 55%,#2A1F1E 100%)">
+      <canvas ref="{{walkSkyRef}}" style="position:absolute; left:0; top:0; width:100%; height:100%; image-rendering:pixelated"></canvas>
+      <div style="position:absolute; left:0; top:0; height:100%; display:flex; animation:scrollX 54s linear infinite; will-change:transform"><canvas ref="{{walkHillsRef}}" style="display:block; height:100%; width:auto; image-rendering:pixelated"></canvas></div>
+      <div style="position:absolute; left:0; top:0; height:100%; display:flex; animation:scrollX 34s linear infinite; will-change:transform"><canvas ref="{{walkTreesRef}}" style="display:block; height:100%; width:auto; image-rendering:pixelated"></canvas></div>
+      <div style="position:absolute; left:0; top:0; height:100%; display:flex; animation:scrollX 13.5s linear infinite; will-change:transform"><canvas ref="{{walkMidRef}}" style="display:block; height:100%; width:auto; image-rendering:pixelated"></canvas></div>
+      <div style="position:absolute; left:0; top:0; height:100%; display:flex; animation:scrollX 5.4s linear infinite; will-change:transform"><canvas ref="{{walkGroundRef}}" style="display:block; height:100%; width:auto; image-rendering:pixelated"></canvas></div>
+      <div style="position:absolute; left:50%; bottom:16%; width:calc(clamp(220px,40vw,340px) * .75); aspect-ratio:72/42; transform:translateX(-50%)">
+        <div style="position:absolute; left:14%; right:10%; bottom:-2%; height:6%; background:rgba(0,0,0,.35)"></div>
+        <div style="position:absolute; inset:0; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .45s steps(4) infinite"></div>
+        <div style="position:absolute; left:70.6%; top:46.4%; width:2.78%; height:4.76%; background:#FFFFFF; z-index:2"></div>
+      </div>
+      <div style="position:absolute; left:0; top:0; height:100%; display:flex; animation:scrollX 6.8s linear infinite; will-change:transform"><canvas ref="{{walkFrontRef}}" style="display:block; height:100%; width:auto; image-rendering:pixelated"></canvas></div>
+    </div>
+</section>
+
+<div ref="{{tunnelRef}}" aria-hidden="true" style="display:{{tunnelDisplay}}; position:absolute; left:0; top:0; right:0; bottom:0; z-index:2; pointer-events:none"></div>
+<div ref="{{antRef}}" aria-hidden="true" style="display:{{tunnelDisplay}}; position:absolute; left:0; top:0; width:72px; height:42px; z-index:3; pointer-events:none; will-change:transform">
+  <div ref="{{antSpriteRef}}" style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .36s steps(4) infinite; animation-play-state:paused"></div>
+  <i ref="{{dirtRef}}" style="position:absolute; left:70px; top:24px; width:0; height:0; opacity:0; transition:opacity .2s">
+    <i style="position:absolute; left:0; top:0; width:6px; height:6px; background:#8C5A3C; animation:dig1 .6s steps(5) infinite"></i>
+    <i style="position:absolute; left:0; top:4px; width:4px; height:4px; background:#5B3B2C; animation:dig2 .6s steps(5) infinite; animation-delay:-.2s"></i>
+    <i style="position:absolute; left:0; top:-2px; width:4px; height:4px; background:#B8714A; animation:dig3 .6s steps(5) infinite; animation-delay:-.4s"></i>
+  </i>
+</div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const WORDS = "Le moteur propose plusieurs tokens à l’avance , et le modèle les vérifie avant de les accepter . Quand plusieurs sont validés , la génération avance plus vite .".split(' ');
+const WRONG = ['vite','il','chaque','alors','un','bientôt','plus','encore'];
+const PATTERN = [2,3,1,3,2,0,3,1,2,3,2,1];
+const BUBBLES = ["Salut, je suis Formic.", "Je porte Qwen 3.8 27B en 9,97 Go.", "Vision et MTP inclus.", "Divergence KL : 0,0596.", "Creuse pour voir comment ça marche ↓"];
+const KL = [['Formic V1',0.0596,'0,0596'],['Arki05 2.82 bpw',0.0868,'0,0868'],['Arki05 2.75 bpw',0.090,'≈0,090'],['Unsloth UD-Q2_K_XL',0.098,'≈0,098'],['GSQ-RCO IQ2_S',0.101,'≈0,101'],['Axolotl XQD Q2',0.12,'0,1200'],['Arki05 2.51 bpw',0.122,'≈0,122'],['Arki05 2.49 bpw',0.124,'≈0,124'],['GSQ-RCO IQ2_XS',0.151,'≈0,151'],['Unsloth UD-IQ2_S',0.152,'≈0,152']];
+const AGENTS = [
+  {name:'API',c:'#1FAE7A',l:'#9FF2CF',d:'#0B6B48',card:'#E3F6EE'},
+  {name:'Interface',c:'#F2A516',l:'#FFE39A',d:'#9A6200',card:'#FCF1DA'},
+  {name:'Données',c:'#EE4F45',l:'#FFB6AD',d:'#A11F17',card:'#FCE5E2'},
+  {name:'Tests',c:'#8466F2',l:'#D6CBFF',d:'#4B2FB8',card:'#ECE7FD'},
+  {name:'Docs',c:'#EE5C9C',l:'#FFC6DF',d:'#A8215C',card:'#FCE6F0'}
+];
+const STEPS = [['01','Zones','Each agent works in its own zone.'],['02','Channel','They communicate while they work.'],['03','Verifier','Then an independent verifier validates.'],['04','Learning','The team improves over time.']];
+const CHAIN = [
+  {n:'01',k:'Adapter',t:'Partir de modèles ouverts',b:'Formic V1 repose sur Qwen 3.8 27B et conserve l’architecture du modèle de base.'},
+  {n:'02',k:'Optimiser',t:'Compresser avec Lumen',b:'Poids groupés sur le réseau E8, erreurs compensées, calibration sur des données variées. Moins de 10 Go.'},
+  {n:'03',k:'Déployer',t:'Exécuter sur notre moteur',b:'C++ et CUDA, sur CPU et GPU NVIDIA, avec le MTP pour accélérer la génération.'},
+  {n:'04',k:'Intégrer',t:'Mettre au travail',b:'Intégrer les modèles dans les produits Ulycorp, notamment Yoovi et Uly.'}
+];
+const NAV = [['results','Résultats'],['lumen','Lumen'],['engine','Moteur'],['chain','Chaîne'],['uly','Uly × Formic'],['roadmap','Suite']];
+const LAYERS = {top:'00 · SURFACE',results:'01 · RÉSULTATS',lumen:'02 · LUMEN',engine:'03 · MOTEUR',chain:'04 · CHAÎNE',uly:'05 · ULY',roadmap:'06 · SUITE',bedrock:'07 · SOCLE'};
+
+function makeEdge(seed){
+  let s = seed; const r = () => { s = (s*16807) % 2147483647; return s/2147483647; };
+  const out = []; const H = [0,8,8,16,16,24,32];
+  while (out.length < 44){ const h = H[Math.floor(r()*H.length)]; const run = 1 + Math.floor(r()*4); for (let i=0;i<run && out.length<44;i++) out.push({h}); }
+  return out;
+}
+
+class Component extends DCLogic {
+  state = { bubble:-1, hop:0, wide:true, navWide:true, active:'top', klOn:false, step:0, committed:[], drafts:[], mtpInfo:'En attente…', lumenComp:true, lumenRunning:false, lumenDone:false, lumenK:0, lumenLv:4 };
+  edges = { lumen:makeEdge(3), engine:makeEdge(17), castes:makeEdge(29), uly:makeEdge(41), road:makeEdge(53), bed:makeEdge(71) };
+  tunnelRef = React.createRef(); antRef = React.createRef(); antSpriteRef = React.createRef();
+  lumenRef = React.createRef(); walkRef = React.createRef(); walkSkyRef = React.createRef(); walkHillsRef = React.createRef(); walkTreesRef = React.createRef(); walkMidRef = React.createRef(); walkGroundRef = React.createRef(); walkFrontRef = React.createRef(); lumenSrcRef = React.createRef(); lumenNoRef = React.createRef(); lumenYesRef = React.createRef(); lgroupRef = React.createRef(); ldriftRef = React.createRef(); ldriftAltRef = React.createRef();
+  c3090Ref = React.createRef(); c3080Ref = React.createRef(); dirtRef = React.createRef(); maxS = 0;
+  vis = {}; lastY = 0; dir = 1; mtpPos = 0; mtpStep = 0; mtpPhase = 0;
+
+  componentDidMount(){
+    document.documentElement.lang = 'fr';
+    this.reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.antImg = new Image(); this.antImg.onload = () => this.lumenDraw(); this.antImg.src = 'assets/ant-walk.png';
+    this.onResize(); window.addEventListener('resize', this.onResize);
+    window.addEventListener('scroll', this.onScroll, {passive:true}); this.onScroll();
+    this.visT = setInterval(this.checkVis, 400);
+    setTimeout(() => this.buildTunnel(), 300);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(() => this.buildTunnel(), 120));
+    setTimeout(() => { this.lumenSetup(); this.checkVis(); this.walkSetup(); }, 60);
+  }
+  componentWillUnmount(){
+    window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll);
+    clearInterval(this.visT); clearTimeout(this.mtpTimer); clearTimeout(this.ulyTimer);
+    clearInterval(this.lumenT); cancelAnimationFrame(this.lanesRaf);
+  }
+
+  onResize = () => {
+    const w = window.innerWidth; const wide = true, navWide = w >= 1180, labelWide = w >= 640;
+    if (navWide !== this.state.navWide || labelWide !== this.state.labelWide) this.setState({wide, navWide, labelWide});
+    clearTimeout(this.tbT); this.tbT = setTimeout(() => this.buildTunnel(), 260); clearTimeout(this.wkT); this.wkT = setTimeout(() => this.walkSetup(), 200);
+    clearTimeout(this.rsT); this.rsT = setTimeout(() => { if (!this.state.lumenRunning){ const i = this.L ? this.L.i : 0; this.lumenSetup(); if (this.L){ this.L.i = Math.min(i, this.L.N); this.lumenDraw(); this.lumenReadout(); } } }, 200);
+  };
+
+  checkVis = () => {
+    const vh = window.innerHeight;
+    const m = document.getElementById('colony');
+    if (this.state.wide && m && (!this.T || Math.abs(m.scrollHeight - this.T.H) > 4)) this.buildTunnel();
+    document.querySelectorAll('[data-io]').forEach(el => {
+      const k = el.dataset.io; const r = el.getBoundingClientRect();
+      const on = r.bottom > vh*0.12 && r.top < vh*0.85 && r.height > 0;
+      this.vis[k] = on; if (!on) return;
+      if (k==='kl' && !this.state.klOn) this.setState({klOn:true});
+      if (k==='lumen' && !this.lumenStarted){ this.lumenStarted = true; setTimeout(() => this.lumenStart(), 300); }
+      if (k==='mtp') this.mtpRun();
+      if (k==='lanes') this.lanesRun();
+    });
+  };
+
+  onScroll = () => {
+    if (this.raf) return;
+    this.raf = requestAnimationFrame(() => {
+      this.raf = 0; const y = window.scrollY;
+      if (y > this.lastY) this.dir = 1; else if (y < this.lastY) this.dir = -1;
+      this.lastY = y;
+      this.updateTunnel(true);
+      let act = 'top';
+      for (const id of Object.keys(LAYERS)){ const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= window.innerHeight*0.45) act = id; }
+      if (act !== this.state.active) this.setState({active:act});
+      this.checkVis();
+    });
+  };
+
+  // ---- digging tunnel
+  buildTunnel(){
+    const main = document.getElementById('colony'), box = this.tunnelRef.current, innerEl = document.querySelector('#results > div');
+    if (!main || !box || !innerEl || !this.state.wide) return;
+    const top0 = main.getBoundingClientRect().top + window.scrollY; const W = main.clientWidth, H = main.scrollHeight;
+    const ir = innerEl.getBoundingClientRect();
+    const sm = W < 700; const tw = sm ? 24 : 38; this.antK = sm ? 0.56 : 1;
+    const gl = Math.round(Math.max(tw/2 + 6, ir.left/2)), gr = Math.round(Math.min(W - tw/2 - 6, (W + ir.right)/2)); const y0s = 0;
+    const ids = ['lumen','engine','chain','uly','roadmap','bedrock']; const pts = [[gl,y0s]]; let x = gl;
+    ids.forEach((id,i) => { const el = document.getElementById(id); if (!el) return;
+      const y = Math.round(el.getBoundingClientRect().top + window.scrollY - top0 + 62);
+      pts.push([x,y]); const nx = i === ids.length-1 ? Math.round(W*0.62) : (x === gl ? gr : gl); pts.push([nx,y]); x = nx; });
+    let s = 0; const segs = [], keys = [[y0s,0]], w = 200;
+    const PT = (q) => { q = Math.max(0, Math.min(s, q)); let a = segs[segs.length-1]; for (const g of segs){ if (q <= g.s0 + g.len){ a = g; break; } } const f = a.len ? (q - a.s0)/a.len : 0; return [a.x0 + (a.x1-a.x0)*f, a.y0 + (a.y1-a.y0)*f]; };
+    for (let i=1;i<pts.length;i++){ const [x0,y0] = pts[i-1], [x1,y1] = pts[i]; const len = Math.abs(x1-x0) + Math.abs(y1-y0);
+      segs.push({x0,y0,x1,y1,s0:s,len}); if (y0 === y1){ keys.push([y0-w, s]); keys.push([y0+w, s+len]); } s += len; }
+    const ns = 'http://www.w3.org/2000/svg'; const svg = document.createElementNS(ns,'svg');
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('shape-rendering','crispEdges');
+    svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+    const d = 'M' + pts.map(p => p.join(' ')).join(' L');
+    const mk = (stroke, wd) => { const p = document.createElementNS(ns,'path'); p.setAttribute('d', d); p.setAttribute('fill','none'); p.setAttribute('stroke', stroke); p.setAttribute('stroke-width', wd); p.setAttribute('stroke-linecap','butt'); p.setAttribute('stroke-linejoin','miter'); svg.appendChild(p); return p; };
+    const edge = mk('rgba(27,20,22,0.30)', tw + 12), inner = mk('#F2ECE0', tw);
+    svg.style.cssText = 'position:absolute;left:0;top:0;overflow:hidden'; box.style.overflow = 'hidden';
+    box.innerHTML = ''; box.appendChild(svg);
+    this.T = {top0, pts, segs, keys, L:s, edge, inner, H};
+    this.updateTunnel(false);
+  }
+  updateTunnel(moving){
+    const T = this.T, ant = this.antRef.current, spr = this.antSpriteRef.current, dirt = this.dirtRef.current;
+    if (!T || !ant || !spr) return;
+    const yc = window.scrollY + window.innerHeight*0.5 - T.top0; const K = T.keys; let s = K[K.length-1][1];
+    if (yc <= K[0][0]) s = 0; else for (let i=1;i<K.length;i++){ if (yc <= K[i][0]){ const [y0,s0] = K[i-1], [y1,s1] = K[i]; s = s0 + (s1-s0)*((yc-y0)/((y1-y0)||1)); break; } }
+    const k = this.antK || 1; s = Math.max(26*k, Math.min(T.L, s)); this.maxS = Math.max(this.maxS || 0, s);
+    const at = (q) => { q = Math.max(0, Math.min(T.L, q)); let a = T.segs[T.segs.length-1]; for (const g of T.segs){ if (q <= g.s0 + g.len){ a = g; break; } } const f = a.len ? (q - a.s0)/a.len : 0; return [a.x0 + (a.x1-a.x0)*f, a.y0 + (a.y1-a.y0)*f]; };
+    const HD = 24*k; const hp = at(s + HD), tp = at(s - HD);
+    const fwd = this.dir >= 0; let dx = hp[0]-tp[0], dy = hp[1]-tp[1]; if (!fwd){ dx = -dx; dy = -dy; }
+    const cx = (hp[0]+tp[0])/2, cy = (hp[1]+tp[1])/2;
+    const rot = dx >= 0 ? 'rotate(' + Math.atan2(dy,dx).toFixed(3) + 'rad)' : 'scale(-1,1) rotate(' + Math.atan2(dy,-dx).toFixed(3) + 'rad)';
+    ant.style.transform = 'translate(' + (cx-36).toFixed(1) + 'px,' + (cy-21).toFixed(1) + 'px) ' + rot + ' scale(' + k + ')';
+    const da = Math.min(T.L, this.maxS + 44*k).toFixed(1) + ' ' + (T.L + 400); T.inner.setAttribute('stroke-dasharray', da); T.edge.setAttribute('stroke-dasharray', da);
+    if (moving){
+      spr.style.animationPlayState = 'running';
+      if (dirt) dirt.style.opacity = (fwd && s >= this.maxS - 1 && s > 0 && s < T.L) ? '1' : '0';
+      clearTimeout(this.stopT); this.stopT = setTimeout(() => { spr.style.animationPlayState = 'paused'; if (dirt) dirt.style.opacity = '0'; }, 160);
+    }
+  }
+
+  // ---- MTP demo
+  mtpRun(){
+    if (this.mtpTimer) return;
+    if (this.reduced){ this.setState({committed: WORDS.map(t => ({t, kind:'acc'})), drafts:[], mtpInfo:'Illustration'}); return; }
+    this.mtpTimer = setTimeout(this.mtpTick, 300);
+  }
+  mtpTick = () => {
+    if (!this.vis.mtp){ this.mtpTimer = null; return; }
+    if (this.mtpPos >= WORDS.length){
+      this.mtpTimer = setTimeout(() => { this.mtpPos = 0; this.mtpStep = 0; this.mtpPhase = 0; this.setState({committed:[], drafts:[], mtpInfo:'Redémarrage…'}); this.mtpTimer = setTimeout(this.mtpTick, 500); }, 2800);
+      return;
+    }
+    if (this.mtpPhase === 0){
+      const n = PATTERN[this.mtpStep % PATTERN.length]; const drafts = [];
+      for (let j=0;j<3;j++){ const idx = this.mtpPos + j; if (idx >= WORDS.length) break; drafts.push({t: j<n ? WORDS[idx] : WRONG[(this.mtpStep*3+j) % WRONG.length], ok: j<n, st:'draft'}); }
+      this.cur = {n: Math.min(n, drafts.length), drafts};
+      this.setState({drafts, mtpInfo:'Étape ' + (this.mtpStep+1) + ' · ' + drafts.length + ' tokens proposés'});
+      this.mtpPhase = 1; this.mtpTimer = setTimeout(this.mtpTick, 850);
+    } else if (this.mtpPhase === 1){
+      const n = this.cur.n;
+      this.setState({drafts: this.cur.drafts.map((d,j) => ({...d, st: j<n ? 'ok' : 'no'})), mtpInfo:'Étape ' + (this.mtpStep+1) + ' · ' + n + ' sur ' + this.cur.drafts.length + ' acceptés'});
+      this.mtpPhase = 2; this.mtpTimer = setTimeout(this.mtpTick, 750);
+    } else {
+      const n = this.cur.n; const add = [];
+      for (let j=0;j<n;j++) add.push({t: WORDS[this.mtpPos+j], kind:'acc'});
+      const bonus = this.mtpPos + n; if (bonus < WORDS.length) add.push({t: WORDS[bonus], kind:'model'});
+      this.mtpPos = Math.min(WORDS.length, this.mtpPos + n + 1);
+      this.setState(s => ({committed: s.committed.concat(add), drafts:[], mtpInfo:'Étape ' + (this.mtpStep+1) + ' · +' + add.length + ' tokens en une passe'}));
+      this.mtpStep++; this.mtpPhase = 0; this.mtpTimer = setTimeout(this.mtpTick, 500);
+    }
+  };
+
+  // ---- Uly steps
+  ulyRun(){
+    if (this.reduced || this.ulyTimer) return;
+    const tick = () => {
+      if (!this.vis.uly){ this.ulyTimer = null; return; }
+      if (Date.now() > (this.ulyHold || 0)) this.setState(s => ({step:(s.step+1) % 4}));
+      this.ulyTimer = setTimeout(tick, 4200);
+    };
+    this.ulyTimer = setTimeout(tick, 4200);
+  }
+
+  // ---- speed lanes counters
+  lanesRun(){
+    if (this.lanesRaf) return; let last = performance.now();
+    const loop = (t) => {
+      if (!this.vis.lanes){ this.lanesRaf = null; return; }
+      const dt = Math.min(0.1, (t-last)/1000); last = t;
+      this.k1 = (this.k1||0) + dt*64.39; this.k2 = (this.k2||0) + dt*27;
+      if (this.c3090Ref.current) this.c3090Ref.current.textContent = Math.floor(this.k1).toLocaleString('fr-FR');
+      if (this.c3080Ref.current) this.c3080Ref.current.textContent = Math.floor(this.k2).toLocaleString('fr-FR');
+      this.lanesRaf = requestAnimationFrame(loop);
+    };
+    this.lanesRaf = requestAnimationFrame(loop);
+  }
+
+
+  // ---- Lumen figure
+  lumenSetup(){ this.lumenDraw(); } lumenReadout(){}
+  lumenStart(){ this.lumenDraw(); }
+  lumenDraw(){
+    const W = 120, H = 80, L = this.state.lumenLv;
+    const src = new Float32Array(W*H);
+    const balls = [[38,44,26,0.72],[86,30,15,0.55],[96,64,9,0.45]];
+    for (let y=0;y<H;y++) for (let x=0;x<W;x++){
+      let v = 0.92 - 0.62*(y/H) + 0.08*Math.sin(x/9);
+      for (const [cx,cy,r,a] of balls){ const dx=(x-cx)/r, dy=(y-cy)/r, d=dx*dx+dy*dy;
+        if (d < 1){ const nz=Math.sqrt(1-d); v = 0.06 + a*Math.max(0, -0.55*dx - 0.6*dy + 0.58*nz) + 0.2*nz*nz; } }
+      src[y*W+x] = Math.min(1, Math.max(0, v)); }
+    const q = v => Math.round(Math.min(1,Math.max(0,v))*(L-1))/(L-1);
+    const no = src.map(q); const e = Float32Array.from(src), yes = new Float32Array(W*H);
+    for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x, o=e[i], n=q(o); yes[i]=n; const er=o-n;
+      if (x+1<W) e[i+1]+=er*7/16; if (y+1<H){ if (x>0) e[i+W-1]+=er*3/16; e[i+W]+=er*5/16; if (x+1<W) e[i+W+1]+=er/16; } }
+    const paint = (ref, a) => { const cv = ref.current; if (!cv) return; const ctx = cv.getContext('2d'); const img = ctx.createImageData(W,H);
+      for (let i=0;i<W*H;i++){ const v=a[i]; img.data[i*4]=27+(242-27)*v; img.data[i*4+1]=20+(236-20)*v; img.data[i*4+2]=22+(224-22)*v; img.data[i*4+3]=255; }
+      ctx.putImageData(img,0,0); };
+    paint(this.lumenSrcRef, src); paint(this.lumenNoRef, no); paint(this.lumenYesRef, yes);
+  }
+  walkSetup(){
+    const box = this.walkRef.current; if (!box) return; const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return; const s = H/80;
+    let seed = 7; const rnd = () => { seed = (seed*16807) % 2147483647; return seed/2147483647; };
+    const R = (c,col,x,y,w,h,tw) => { c.fillStyle = col; c.fillRect(x,y,w,h); if (x+w > tw) c.fillRect(x-tw,y,w,h); if (x < 0) c.fillRect(x+tw,y,w,h); };
+    const layer = (ref,tw,tileTime,draw) => { const cv = ref.current; if (!cv) return; const reps = Math.ceil(W/(tw*s)) + 1;
+      const t = document.createElement('canvas'); t.width = tw; t.height = 80; const c = t.getContext('2d'); draw(c,tw);
+      cv.width = tw*reps*2; cv.height = 80; const x = cv.getContext('2d'); for (let i=0;i<reps*2;i++) x.drawImage(t,i*tw,0);
+      cv.parentNode.style.animationDuration = (tileTime*reps) + 's'; };
+    const sky = this.walkSkyRef.current; if (sky){ const sw = Math.round(80*W/H); sky.width = sw; sky.height = 80; const c = sky.getContext('2d'); c.clearRect(0,0,sw,80);
+      for (let i=0;i<Math.round(sw/5);i++){ c.fillStyle = rnd() < .2 ? '#F2ECE0' : 'rgba(242,236,224,.45)'; c.fillRect(Math.floor(rnd()*sw), Math.floor(rnd()*34), 1, 1); }
+      const mx = Math.round(sw*.78), my = 13; for (let y=-6;y<=6;y++) for (let x=-6;x<=6;x++) if (x*x+y*y <= 36){ c.fillStyle = (x*x+y*y > 25) ? '#CDB98F' : '#E7D5B1'; c.fillRect(mx+x,my+y,1,1); }
+      c.fillStyle = '#CDB98F'; c.fillRect(mx-2,my-1,2,2); c.fillRect(mx+2,my+2,1,1); }
+    layer(this.walkHillsRef,240,54,(c,tw) => { const hill = (col,base,a1,k1,a2,k2,ph) => { c.fillStyle = col; for (let x=0;x<tw;x++){ const y = Math.round((base - a1*Math.sin(2*Math.PI*x*k1/tw+ph) - a2*Math.sin(2*Math.PI*x*k2/tw+ph*2))/2)*2; c.fillRect(x,y,1,80-y); } };
+      hill('#241B1D',36,6,1,3,3,.3); hill('#2E2324',46,4,2,2,5,1.7); });
+    layer(this.walkTreesRef,320,34,(c,tw) => { const blob = (cx,cy,r,col) => { c.fillStyle = col; for (let y=-r;y<=r;y++){ const w = Math.round(Math.sqrt(r*r-y*y)); for (let x=-w;x<=w;x++){ let px = cx+x; px = ((px%tw)+tw)%tw; c.fillRect(px,cy+y,1,1); } } };
+      for (let i=0;i<4;i++){ const x = Math.floor(i*tw/4 + rnd()*tw/8), h = 26+Math.floor(rnd()*14), top = 57-h;
+        R(c,'#2A1D18',x-1,top+8,3,h-8,tw); R(c,'#2A1D18',x+2,top+14,3,1,tw);
+        const r = 7+Math.floor(rnd()*4); blob(x,top+6,r,'#22300F'); blob(x-r+2,top+10,r-2,'#22300F'); blob(x+r-2,top+10,r-2,'#22300F');
+        blob(x-1,top+5,r-3,'#2F4214'); blob(x-r+3,top+9,r-5,'#2F4214'); blob(x-2,top+3,2,'#3F5A1A'); } });
+    layer(this.walkMidRef,200,13.5,(c,tw) => { for (let i=0;i<16;i++){ const x = Math.floor(rnd()*tw), k = rnd();
+      if (k < .5){ for (let b=0;b<4;b++){ const hh = 4+Math.floor(rnd()*8); R(c, b%2 ? '#56731F' : '#3F5A1A', x+b*2-3, 58-hh, 1, hh, tw); } }
+      else if (k < .78){ const hh = 16+Math.floor(rnd()*12); R(c,'#3F5A1A',x,58-hh,1,hh,tw); R(c,'#3F5A1A',x+1,58-Math.round(hh/2),2,1,tw); R(c,'#E7D5B1',x-1,57-hh,3,3,tw); }
+      else { R(c,'#E7D5B1',x,52,2,6,tw); R(c,'#B8452F',x-3,49,8,3,tw); R(c,'#B8452F',x-2,48,6,1,tw); R(c,'#F2ECE0',x-1,49,1,1,tw); R(c,'#F2ECE0',x+3,50,1,1,tw); } } });
+    layer(this.walkGroundRef,160,5.4,(c,tw) => { c.fillStyle = '#4E3628'; c.fillRect(0,57,tw,23);
+      for (let x=0;x<tw;x++){ const hh = 1+Math.floor(rnd()*3); R(c, rnd() < .5 ? '#56731F' : '#3F5A1A', x, 58-hh, 1, hh, tw); }
+      c.fillStyle = '#6A4A37'; c.fillRect(0,61,tw,11); c.fillStyle = '#7E5A43'; c.fillRect(0,62,tw,9);
+      for (let i=0;i<70;i++){ const x = Math.floor(rnd()*tw), y = 58+Math.floor(rnd()*22); if (y >= 61 && y < 72) continue; R(c, rnd() < .5 ? '#5E4232' : '#3E2B20', x, y, 1+Math.floor(rnd()*2), 1, tw); }
+      for (let i=0;i<10;i++){ const x = Math.floor(rnd()*tw), y = 63+Math.floor(rnd()*6); R(c,'#9C7A5E',x,y,2,1,tw); R(c,'#5E4232',x,y+1,2,1,tw); } });
+    layer(this.walkFrontRef,280,6.8,(c,tw) => { for (let i=0;i<5;i++){ const x = Math.floor(rnd()*tw), n = 4+Math.floor(rnd()*4); for (let b=0;b<n;b++){ const hh = 5+Math.floor(rnd()*9); R(c, b%2 ? '#2A3A12' : '#1E2A0C', x+b*2, 80-hh, 2, hh, tw); } }
+      for (let i=0;i<4;i++){ const x = Math.floor(rnd()*tw); R(c,'#3A2A20',x,75,6,5,tw); R(c,'#4A3628',x+1,74,4,1,tw); } });
+  }
+  renderVals(){
+    const st = this.state;
+    const tokBase = st.committed.map(c => c.kind === 'acc'
+      ? {t:c.t, bg:'#C4F04D', fg:'#1B1416', ring:'inset 0 0 0 1px #1B1416', td:'none', op:1}
+      : {t:c.t, bg:'#1B1416', fg:'#F2ECE0', ring:'none', td:'none', op:1});
+    const tokDraft = st.drafts.map(d => d.st === 'draft'
+      ? {t:d.t, bg:'transparent', fg:'#1B1416', ring:'inset 0 0 0 2px #1B1416', td:'none', op:.75}
+      : d.st === 'ok' ? {t:d.t, bg:'#C4F04D', fg:'#1B1416', ring:'inset 0 0 0 2px #1B1416', td:'none', op:1}
+      : {t:d.t, bg:'transparent', fg:'#9A2A18', ring:'inset 0 0 0 2px #9A2A18', td:'line-through', op:.6});
+    const step = st.step;
+    return {
+      antExtraDisplay: st.labelWide ? 'block' : 'none', navLinksDisplay: st.navWide ? 'flex' : 'none',
+      navSpacerDisplay: st.navWide ? 'none' : 'block', labelDisplay: st.labelWide ? 'inline' : 'none', lumenH: st.labelWide ? '380px' : '440px',
+      navItems: NAV.map(([id,label]) => ({href:'#'+id, label, bg: st.active === id ? '#C4F04D' : 'transparent'})),
+      layerLabel: LAYERS[st.active] || LAYERS.top,
+      tunnelDisplay: st.wide ? 'block' : 'none',
+      bubbleOn: st.bubble >= 0,
+      bubbleText: st.bubble >= 0 ? BUBBLES[st.bubble] : '',
+      hopAnim: st.hop === 0 ? 'none' : (st.hop % 2 ? 'hopA .45s steps(3)' : 'hopB .45s steps(3)'),
+      heroAntClick: () => this.setState(s => ({bubble:(s.bubble+1) % BUBBLES.length, hop:s.hop+1})),
+      klRows: KL.map(([name,v,txt],i) => ({rank: String(i+1).padStart(2,'0'), name, kl: txt,
+        w: st.klOn ? (v/0.16*100).toFixed(1)+'%' : '0%', delay: (i*70)+'ms', weight: i===0 ? 800 : 400,
+        bar: i===0 ? 'repeating-linear-gradient(90deg,#C4F04D 0 10px,#1B1416 10px 12px)' : 'repeating-linear-gradient(90deg,#1B1416 0 10px,transparent 10px 12px)',
+        ring: i===0 ? '0 0 0 2px #1B1416' : 'none', rowBg: (!st.labelWide && i===0) ? 'rgba(196,240,77,.35)' : 'transparent'})),
+      klListGap: st.labelWide ? '7px' : '4px', klCols: st.labelWide ? '22px minmax(88px,150px) minmax(0,1fr) 62px' : '24px minmax(0,1fr) auto', klGap: st.labelWide ? '10px' : '6px 10px', klFs: st.labelWide ? '14px' : '15px', klPad: st.labelWide ? '0' : '8px 8px 9px',
+      klBarCol: st.labelWide ? '3' : '1 / -1', klBarRow: st.labelWide ? '1' : '2', klBarH: st.labelWide ? '16px' : '14px', klTrack: st.labelWide ? 'transparent' : 'rgba(27,20,22,.1)', klValCol: st.labelWide ? '4' : '3', klValFs: st.labelWide ? '13px' : '14px',
+      edgeLumen: this.edges.lumen, edgeEngine: this.edges.engine, edgeCastes: this.edges.castes, edgeUly: this.edges.uly, edgeRoad: this.edges.road, edgeBed: this.edges.bed,
+      calib: ['textes multilingues','code','mathématiques','conversations','appels d’outils','traces de raisonnement'],
+      lumenRef: this.lumenRef, lgroupRef: this.lgroupRef, ldriftRef: this.ldriftRef, ldriftAltRef: this.ldriftAltRef,
+      walkRef: this.walkRef, walkSkyRef: this.walkSkyRef, walkHillsRef: this.walkHillsRef, walkTreesRef: this.walkTreesRef, walkMidRef: this.walkMidRef, walkGroundRef: this.walkGroundRef, walkFrontRef: this.walkFrontRef, lumenSrcRef: this.lumenSrcRef, lumenNoRef: this.lumenNoRef, lumenYesRef: this.lumenYesRef,
+      lumenLevels: [2,4,8].map(n => ({n, pressed: st.lumenLv===n ? 'true' : 'false', bg: st.lumenLv===n ? '#1B1416' : 'transparent', fg: st.lumenLv===n ? '#F2ECE0' : '#1B1416', pick: () => this.setState({lumenLv:n}, () => this.lumenDraw())})),
+      lumenBits: Math.log2(st.lumenLv) + (st.lumenLv===2 ? ' bit par pixel' : ' bits par pixel'),
+c3090Ref: this.c3090Ref, c3080Ref: this.c3080Ref,
+      mtpTokens: tokBase.concat(tokDraft), mtpInfo: st.mtpInfo,
+      codeTags: ['génie logiciel','flux agentiques','usage d’outils','code'],
+      genTags: ['minimal footprint','broad capabilities','educational assistance'],
+      ulySteps: STEPS.map(([n,short],i) => ({n, short, sel: step===i ? 'true' : 'false', bg: step===i ? '#1B1416' : 'transparent', fg: step===i ? '#F2ECE0' : '#1B1416',
+        go: () => { this.ulyHold = Date.now() + 12000; this.setState({step:i}); }})),
+      ulyCaption: STEPS[step][2],
+      agents: AGENTS.map((a,i) => ({...a, node: (10 + i*20) + '%', orb: 'radial-gradient(circle at 36% 30%,' + a.l + ' 0%,' + a.c + ' 50%,' + a.d + ' 100%)', glow: '0 0 16px ' + a.c + '88', delay: (-i*0.45) + 's'})),
+      channelOp: step >= 1 ? 1 : .3,
+      msgAnim: step >= 1 ? 'msg 3.6s steps(24) infinite' : 'none',
+      verOp: step >= 2 ? 1 : .35, checkOp: step >= 2 ? 1 : 0, shieldOp: step === 3 ? 1 : 0,
+      future: [
+        {n:'01', name:'Latcher', lead:'Une adaptation profonde à un utilisateur ou un environnement.', body:'Nous voulons permettre au modèle de mieux prendre en compte les besoins, les habitudes et l’environnement de chaque utilisateur, pour construire une personnalisation durable et utile au quotidien.', href:'https://ulycorp.com/article-latcher'},
+        {n:'02', name:'NC01', lead:'Une mémoire interne qui peut évoluer.', body:'NC01 étudie des mécanismes permettant à une mémoire récurrente d’intégrer de nouvelles informations tout en protégeant certaines associations déjà acquises. Son intégration vise à améliorer la continuité du travail.', href:'https://ulycorp.com/article-nc01'},
+        {n:'03', name:'Formic Link', lead:'Une coopération au niveau des représentations internes.', body:'Formic Link explore un canal permettant aux modèles d’échanger des informations issues de leurs calculs internes, pour transmettre du contexte utile entre agents.', href:'https://ulycorp.com/article-formic-link'}
+      ],
+      tunnelRef: this.tunnelRef, antRef: this.antRef, antSpriteRef: this.antSpriteRef, dirtRef: this.dirtRef, chain: CHAIN,
+      toTop: () => window.scrollTo({top:0, behavior: this.reduced ? 'auto' : 'smooth'})
+    };
+  }
+}
+</script>
+</body>
+</html>
