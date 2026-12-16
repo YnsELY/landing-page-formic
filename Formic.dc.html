@@ -183,7 +183,7 @@ formic serve</code></pre>
   </div>
 </section>
 
-<section id="v15" data-screen-label="03 V1.5" style="position:relative; background:#E7D5B1 url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; padding:clamp(72px,9vw,120px) clamp(44px,9vw,140px)">
+<section id="v15" data-screen-label="03 V1.5" style="position:relative; background:#E7D5B1 url(assets/soil-tile.png) 0 0/192px; image-rendering:pixelated; padding:clamp(100px,11vw,160px) clamp(44px,9vw,140px) clamp(72px,9vw,120px)">
   <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
     <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase"><span style="background:#1B1416; color:#E7D5B1; padding:4px 8px">Couche 03</span><span style="background:#F2ECE0; color:#1B1416; box-shadow:inset 0 0 0 2px #1B1416; padding:4px 8px">Formic V1.5 · Expérimental</span></div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:32px 64px; margin-top:28px; align-items:end">
@@ -675,7 +675,7 @@ class Component extends DCLogic {
     const ir = innerEl.getBoundingClientRect();
     const sm = W < 700; const tw = sm ? 24 : 38; this.antK = sm ? 0.56 : 1;
     const gl = Math.round(Math.max(tw/2 + 6, ir.left/2)), gr = Math.round(Math.min(W - tw/2 - 6, (W + ir.right)/2)); const y0s = 0;
-    const ids = ['results','lumen','chain','uly','roadmap','bedrock']; const pts = [[gl,y0s]]; let x = gl;
+    const ids = ['engine','v15','results','lumen','chain','uly','roadmap','bedrock']; const pts = [[gl,y0s]]; let x = gl;
     ids.forEach((id,i) => { const el = document.getElementById(id); if (!el) return;
       const y = Math.round(el.getBoundingClientRect().top + window.scrollY - top0 + 62);
       pts.push([x,y]); const nx = i === ids.length-1 ? Math.round(W*0.62) : (x === gl ? gr : gl); pts.push([nx,y]); x = nx; });
