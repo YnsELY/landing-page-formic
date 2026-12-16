@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
   <div style="flex:1; display:flex; flex-direction:column; width:100%; max-width:1440px; box-sizing:border-box; margin:0 auto; padding:120px clamp(44px,9vw,140px) 0">
     <div style="display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A">
       <span>Modèle d’IA développé par Ulycorp</span>
-      <span style="background:#C4F04D; color:#1B1416; padding:3px 7px">V2 Flash disponible sur Hugging Face</span>
+      <a href="https://huggingface.co/Ulycorp/Formic-V2-Flash" style="background:#C4F04D; color:#1B1416; text-transform:none; letter-spacing:0; font-weight:800; font-size:14px; text-decoration:none; padding:8px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Formic V2 Flash sur Hugging Face ↗</a><a href="https://github.com/Ulycorp/Formic-Nest" style="background:#1B1416; color:#F2ECE0; text-transform:none; letter-spacing:0; font-weight:800; font-size:14px; text-decoration:none; padding:8px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Nest sur GitHub ↗</a>
     </div>
     <div style="position:relative; align-self:flex-start; margin-top:7vh; font-size:clamp(104px,21.5vw,350px)">
       <h1 style="margin:0; font-size:1em; font-weight:900; line-height:.82; letter-spacing:-.065em">Formic</h1>
@@ -118,7 +118,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
       <div>
         <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Qwen4-35B-A3B, porté en 14 Go.</h2>
         <p style="margin:28px 0 0; font-size:18px; line-height:1.55; max-width:48ch; color:#E7D5B1; text-wrap:pretty">Formic V2 Flash compresse Qwen4-35B-A3B, un modèle de 35 milliards de paramètres à mélange d’experts, à environ 3,1 bits par poids, vision et MTP inclus. Sur GPQA Diamond et MMMU-Pro, il obtient les mêmes scores que le modèle d’origine, et il tourne sur une seule carte graphique grand public avec notre moteur d’inférence.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px"><a href="https://huggingface.co/YnsELY/Formic-V2" style="background:#C4F04D; color:#1B1416; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">Télécharger le modèle sur Hugging Face ↗</a><a href="https://huggingface.co/YnsELY/Formic-Runtime" style="background:#1B1416; color:#F2ECE0; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; box-shadow:inset 0 0 0 2px #F2ECE0">Moteur d’inférence sur Hugging Face ↗</a></div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px"><a href="https://huggingface.co/Ulycorp/Formic-V2-Flash" style="background:#C4F04D; color:#1B1416; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">Télécharger le modèle sur Hugging Face ↗</a><a href="https://github.com/Ulycorp/Formic-Nest" style="background:#1B1416; color:#F2ECE0; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; box-shadow:inset 0 0 0 2px #F2ECE0">Moteur Nest sur GitHub ↗</a></div>
       </div>
       <div style="background:#F2ECE0; color:#1B1416; padding:24px 26px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
         <div style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A; margin-bottom:10px">Fig. 01 — La fiche</div>
@@ -133,8 +133,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
     </div>
     <div style="margin-top:clamp(64px,8vw,110px); max-width:72ch"><h3 style="margin:0; font-size:clamp(22px,2.6vw,36px); font-weight:900; letter-spacing:-.04em; line-height:1.02; text-wrap:balance; color:#F2ECE0">La KL la plus faible à 14 Go.</h3><p style="margin:18px 0 0; font-size:17px; line-height:1.6; color:#E7D5B1; text-wrap:pretty">La divergence KL mesure l’écart entre les prédictions du modèle quantifié et celles du modèle d’origine : plus elle est basse, plus le comportement est préservé. Sur notre jeu d’évaluation, Formic V2 Flash obtient une KL globale de 0,199, contre 0,256 pour Unsloth UD-IQ2_S (14,02 Go), 0,264 pour IsValorum APEX MiniPlus V3 (15,21 Go) et 0,417 pour bartowski IQ2_S (13,03 Go). L’écart se creuse sur le code (0,064 contre 0,091 pour UD-IQ2_S) et sur la prose (0,085 contre 0,116). Seule Unsloth UD-IQ3_XXS, 3,2 Go plus lourde, fait mieux.</p></div>
     <div style="margin-top:32px"><figure style="margin:0; background:#F2ECE0; color:#1B1416; padding:14px 14px 16px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))"><a href="assets/formic-v2-flash-kl.jpg" style="display:block; text-decoration:none"><img src="assets/formic-v2-flash-kl.jpg" alt="KL globale, prose, code et agentique de Formic V2 Flash et des versions quantifiées de Qwen4-35B-A3B entre 13 et 18 Go" loading="lazy" style="display:block; width:100%; height:auto; background:#fff"></a><figcaption style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:12px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.04em; line-height:1.45; color:#4A3B3A"><span style="max-width:80ch">Fig. 05 — KL par domaine (plus bas = mieux) : Formic V2 Flash face aux versions quantifiées de Qwen4-35B-A3B entre 13 et 18 Go.</span><a href="assets/formic-v2-flash-kl.jpg" style="white-space:nowrap">Ouvrir en grand ↗</a></figcaption></figure></div>
-    <div style="margin-top:clamp(64px,8vw,110px); max-width:72ch"><h3 style="margin:0; font-size:clamp(22px,2.6vw,36px); font-weight:900; letter-spacing:-.04em; line-height:1.02; text-wrap:balance; color:#F2ECE0">Rapide sur une seule carte grand public.</h3><p style="margin:18px 0 0; font-size:17px; line-height:1.6; color:#E7D5B1; text-wrap:pretty">Notre moteur exécute Formic V2 Flash entièrement sur la carte graphique, avec le MTP pour proposer plusieurs jetons à la fois. Il adapte le contexte à la mémoire de chaque carte : jusqu’à 378 000 jetons sur RTX 5090 32 Go, 155 000 sur RTX 3090 24 Go, 131 000 sur RTX 3060 12 Go et 66 000 sur RTX 3060 Ti 8 Go. L’écriture atteint 185 jetons par seconde sur RTX 5090 et 107 sur RTX 3090 ; sur une RTX 3060 12 Go, elle se maintient à 41 jetons par seconde avec 120 000 jetons de contexte.</p></div>
-    <div style="margin-top:32px; max-width:880px"><figure style="margin:0; background:#F2ECE0; color:#1B1416; padding:14px 14px 16px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))"><a href="assets/formic-v2-flash-vitesse-cartes-fr.jpg" style="display:block; text-decoration:none"><img src="assets/formic-v2-flash-vitesse-cartes-fr.jpg" alt="Vitesse d’écriture de Formic V2 Flash : 185 jetons par seconde sur RTX 5090, 107 sur RTX 3090, 41 sur RTX 3060, 36 sur RTX 3060 Ti" loading="lazy" style="display:block; width:100%; height:auto; background:#fff"></a><figcaption style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:12px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.04em; line-height:1.45; color:#4A3B3A"><span style="max-width:80ch">Fig. 06 — Vitesse d’écriture de Formic V2 Flash selon la carte graphique, et contexte maximal de chaque carte.</span><a href="assets/formic-v2-flash-vitesse-cartes-fr.jpg" style="white-space:nowrap">Ouvrir en grand ↗</a></figcaption></figure></div>
+    <p style="margin:clamp(64px,8vw,110px) 0 0; font-size:17px; line-height:1.6; color:#E7D5B1; max-width:72ch">Les vitesses par carte graphique sont présentées plus bas, avec <a href="#engine" style="color:#F2ECE0">Nest, notre moteur d’inférence</a>.</p>
   </div>
 </section>
 
@@ -303,64 +302,46 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
   </div>
   <div style="max-width:1160px; margin:0 auto; image-rendering:auto">
     <div style="display:flex; gap:0; align-items:center; flex-wrap:wrap; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase">
-      <span style="background:#1B1416; color:#B8714A; padding:4px 8px">Couche 05</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">Moteur · C++ et CUDA</span>
+      <span style="background:#1B1416; color:#B8714A; padding:4px 8px">Couche 05</span><span style="background:#F2ECE0; color:#1B1416; padding:4px 8px; box-shadow:inset 0 0 0 2px #1B1416">Nest · Moteur d’inférence open source</span>
     </div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:32px 64px; margin-top:28px; align-items:start">
-      <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Un moteur d’inférence conçu avec le modèle.</h2>
-      <p style="margin:0; font-size:17px; line-height:1.55; max-width:52ch; box-sizing:border-box; background:#F2ECE0; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px)); text-wrap:pretty">Pour transformer cette compression en performances utilisables, nous avons développé notre propre moteur d’inférence en C++ et CUDA. La quantification et le moteur sont développés ensemble, ce qui permet d’ajuster le compromis entre mémoire utilisée, vitesse et fidélité, notamment sur des cartes de 12 et 24 Go.</p>
+      <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Nest, notre moteur d’inférence.</h2>
+      <p style="margin:0; font-size:17px; line-height:1.55; max-width:52ch; box-sizing:border-box; background:#F2ECE0; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px); text-wrap:pretty">Nest fait tourner les modèles Formic sur votre propre carte graphique. Son nom veut dire « nid » : c’est là que vit et travaille la colonie. Nous l’avons écrit en C++ et CUDA en même temps que notre recette de quantification, pour qu’un modèle de 35 milliards de paramètres tienne et réponde vite sur une seule carte grand public. Il est open source, sous licence Apache 2.0.</p>
     </div>
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:20px; margin-top:clamp(48px,6vw,80px)">
-      <article data-io="lanes" style="background:#F2ECE0; padding:28px clamp(18px,3vw,32px); display:flex; flex-direction:column; gap:18px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
-        <div style="display:flex; gap:8px; flex-wrap:wrap">
-          <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#1B1416; color:#F2ECE0; padding:4px 8px">CPU</span>
-          <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#1B1416; color:#F2ECE0; padding:4px 8px">NVIDIA</span>
-        </div>
-        <h3 style="margin:0; font-size:30px; font-weight:800; letter-spacing:-.035em; line-height:1">Adapter l’exécution</h3>
-        <p style="margin:0; font-size:15px; line-height:1.55; color:#2E2426; text-wrap:pretty">Le moteur peut exécuter Formic sur CPU et GPU NVIDIA. Il adapte la représentation des poids aux ressources disponibles et optimise les opérations du réseau pour réduire le temps de génération.</p>
-        <div style="display:flex; flex-direction:column; gap:14px; margin-top:6px">
-          <div>
-            <div style="display:flex; justify-content:space-between; gap:10px; font-family:'Geist Mono',monospace; font-size:12px; margin-bottom:6px"><span>RTX 3090 · 24 Go</span><span><b>64,39</b> tok/s</span></div>
-            <div style="position:relative; height:48px; background:#E7D5B1; overflow:hidden">
-              <div style="position:absolute; bottom:0; width:72px; height:42px; animation:lane 5s linear infinite">
-                <div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .32s steps(4) infinite"></div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div style="display:flex; justify-content:space-between; gap:10px; font-family:'Geist Mono',monospace; font-size:12px; margin-bottom:6px"><span>RTX 3080 Ti · 12 Go</span><span><b>27</b> tok/s</span></div>
-            <div style="position:relative; height:48px; background:#E7D5B1; overflow:hidden">
-              <div style="position:absolute; bottom:0; width:72px; height:42px; animation:lane 11.92s linear infinite">
-                <div style="width:72px; height:42px; background:url(assets/ant-walk.png) 0 0/400% 100% no-repeat; image-rendering:pixelated; animation:walk4 .76s steps(4) infinite"></div>
-              </div>
-            </div>
-          </div>
-          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:'Geist Mono',monospace; font-size:12px; color:#4A3B3A; border-top:2px solid #1B1416; padding-top:10px">
-            <span>Tokens depuis votre arrivée</span>
-            <span>3090 <b ref="{{c3090Ref}}" style="color:#1B1416">0</b> · 3080 Ti <b ref="{{c3080Ref}}" style="color:#1B1416">0</b></span>
-          </div>
-          <p style="margin:0; font-size:12px; color:#4A3B3A">La vitesse des fourmis et les compteurs sont simulés au débit mesuré.</p>
-        </div>
-      </article>
+    <figure data-io="nest" role="img" aria-label="Coupe animée d’une fourmilière en pixel art. Les fourmis font entrer le prompt dans le nid, le lisent par blocs, puisent dans la réserve d’experts, écrivent la réponse et la remontent à la surface." style="margin:clamp(48px,6vw,80px) 0 0; background:#F2ECE0; padding:clamp(8px,1.4vw,16px); clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px)">
+      <div style="position:relative">
+        <canvas ref="{{nestCanvasRef}}" width="224" height="96" aria-hidden="true" style="display:block; width:100%; height:auto; aspect-ratio:224/96; image-rendering:pixelated; background:#B8714A"></canvas>
+        <span aria-hidden="true" style="position:absolute; left:17.86%; top:5.21%; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(16px,2.1vw,26px); height:clamp(16px,2.1vw,26px); background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:clamp(10px,1.1vw,13px)">1</span><span aria-hidden="true" style="position:absolute; left:25.89%; top:22.92%; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(16px,2.1vw,26px); height:clamp(16px,2.1vw,26px); background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:clamp(10px,1.1vw,13px)">2</span><span aria-hidden="true" style="position:absolute; left:55.36%; top:54.17%; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(16px,2.1vw,26px); height:clamp(16px,2.1vw,26px); background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:clamp(10px,1.1vw,13px)">3</span><span aria-hidden="true" style="position:absolute; left:83.93%; top:22.92%; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(16px,2.1vw,26px); height:clamp(16px,2.1vw,26px); background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:clamp(10px,1.1vw,13px)">4</span><span aria-hidden="true" style="position:absolute; left:87.50%; top:5.21%; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(16px,2.1vw,26px); height:clamp(16px,2.1vw,26px); background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:clamp(10px,1.1vw,13px)">5</span>
+      </div>
+    </figure>
+    <ol style="list-style:none; margin:20px 0 0; padding:24px clamp(18px,3vw,32px); background:#F2ECE0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:22px 28px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px)"><li style="display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; gap:4px 12px; align-items:start; align-content:start"><span aria-hidden="true" style="grid-row:span 2; display:grid; place-items:center; width:26px; height:26px; background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:13px">1</span><b style="font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15">Votre prompt</b><span style="font-size:15px; line-height:1.5; color:#2E2426; text-wrap:pretty">Il entre dans le nid, découpé en jetons.</span></li><li style="display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; gap:4px 12px; align-items:start; align-content:start"><span aria-hidden="true" style="grid-row:span 2; display:grid; place-items:center; width:26px; height:26px; background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:13px">2</span><b style="font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15">Lecture par blocs</b><span style="font-size:15px; line-height:1.5; color:#2E2426; text-wrap:pretty">Nest lit le prompt par blocs entiers plutôt que jeton par jeton : 2 100 jetons par seconde sur une RTX 3090.</span></li><li style="display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; gap:4px 12px; align-items:start; align-content:start"><span aria-hidden="true" style="grid-row:span 2; display:grid; place-items:center; width:26px; height:26px; background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:13px">3</span><b style="font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15">Réserve d’experts</b><span style="font-size:15px; line-height:1.5; color:#2E2426; text-wrap:pretty">Formic V2 Flash compte 256 experts ; chaque jeton n’en sollicite que 8 à 12. Nest garde les plus utilisés sur la carte graphique.</span></li><li style="display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; gap:4px 12px; align-items:start; align-content:start"><span aria-hidden="true" style="grid-row:span 2; display:grid; place-items:center; width:26px; height:26px; background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:13px">4</span><b style="font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15">Écriture avec le MTP</b><span style="font-size:15px; line-height:1.5; color:#2E2426; text-wrap:pretty">Le modèle propose plusieurs jetons d’avance et les vérifie en une passe : jusqu’à 185 jetons par seconde.</span></li><li style="display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; gap:4px 12px; align-items:start; align-content:start"><span aria-hidden="true" style="grid-row:span 2; display:grid; place-items:center; width:26px; height:26px; background:#1B1416; color:#C4F04D; font-family:'Geist Mono',monospace; font-weight:600; font-size:13px">5</span><b style="font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.15">La réponse</b><span style="font-size:15px; line-height:1.5; color:#2E2426; text-wrap:pretty">Servie par une API compatible OpenAI, avec la commande formic serve.</span></li></ol>
 
-      <article data-io="mtp" style="background:#F2ECE0; padding:28px clamp(18px,3vw,32px); display:flex; flex-direction:column; gap:18px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 8px,calc(100% - 8px) 8px,calc(100% - 8px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 8px),calc(100% - 16px) calc(100% - 8px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 8px),8px calc(100% - 8px),8px calc(100% - 16px),0 calc(100% - 16px))">
-        <div style="display:flex; gap:8px"><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:#C4F04D; color:#1B1416; padding:4px 8px">MTP</span></div>
-        <h3 style="margin:0; font-size:30px; font-weight:800; letter-spacing:-.035em; line-height:1">Accélérer la génération</h3>
-        <p style="margin:0; font-size:15px; line-height:1.55; color:#2E2426; text-wrap:pretty">Le moteur exploite le MTP pour proposer plusieurs tokens à l’avance. Le modèle vérifie ces propositions avant leur acceptation : lorsque plusieurs sont validées, la génération avance plus rapidement.</p>
-        <div aria-live="off" style="min-height:150px; background:#E7D5B1; padding:16px; display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start">
-          <sc-for list="{{mtpTokens}}" as="t" hint-placeholder-count="0">
-            <span style="font-family:'Geist Mono',monospace; font-size:14px; line-height:1; padding:6px 8px; background:{{t.bg}}; color:{{t.fg}}; box-shadow:{{t.ring}}; text-decoration:{{t.td}}; opacity:{{t.op}}; transition:background .2s, opacity .2s">{{t.t}}</span>
-          </sc-for>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:32px 48px; margin-top:clamp(64px,8vw,110px); align-items:start">
+      <div style="display:flex; flex-direction:column; gap:22px">
+        <h3 style="margin:0; font-size:clamp(22px,2.6vw,36px); font-weight:900; letter-spacing:-.04em; line-height:1.02; text-wrap:balance">Les vitesses d’inférence.</h3>
+        <p style="margin:0; font-size:17px; line-height:1.6; max-width:52ch; color:#1B1416; text-wrap:pretty">Mesurées avec Nest sur une seule carte graphique, en conditions d’usage (échantillonnage, MTP actif), au contexte maximal de chaque carte : 378 000 jetons sur RTX 5090, 155 000 sur RTX 3090, 131 000 sur RTX 3060 et 66 000 sur RTX 3060 Ti. Sur une RTX 3060 12 Go, l’écriture se maintient à 41 jetons par seconde avec 120 000 jetons de contexte.</p>
+        <div style="background:#1B1416; color:#F2ECE0; padding:24px 26px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px)">
+          <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap"><span style="font-size:clamp(48px,5.4vw,80px); font-weight:900; letter-spacing:-.03em; line-height:1; color:#C4F04D; white-space:nowrap">2 100</span><span style="font-size:18px; font-weight:800; letter-spacing:-.02em">jetons par seconde</span></div>
+          <p style="margin:12px 0 0; font-size:15px; line-height:1.55; color:#E7D5B1; max-width:46ch; text-wrap:pretty">Lecture des invites (préfill) sur RTX 3090 24 Go : un prompt de 32 000 jetons est lu en une quinzaine de secondes. Écriture sur la même carte : 107 jetons par seconde.</p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-family:'Geist Mono',monospace; font-size:12px; color:#2E2426">
-          <span>{{mtpInfo}}</span>
-          <span style="display:flex; gap:12px; flex-wrap:wrap">
-            <span style="display:flex; gap:6px; align-items:center"><i style="width:10px; height:10px; box-shadow:inset 0 0 0 2px #1B1416"></i>proposé</span>
-            <span style="display:flex; gap:6px; align-items:center"><i style="width:10px; height:10px; background:#C4F04D; box-shadow:inset 0 0 0 1px #1B1416"></i>accepté</span>
-            <span style="display:flex; gap:6px; align-items:center"><i style="width:10px; height:10px; background:#1B1416"></i>modèle</span>
-          </span>
+      </div>
+      <figure style="margin:0; background:#F2ECE0; color:#1B1416; padding:14px 14px 16px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px)"><a href="assets/formic-v2-flash-vitesse-cartes-fr.jpg" style="display:block; text-decoration:none"><img src="assets/formic-v2-flash-vitesse-cartes-fr.jpg" alt="Vitesse d’écriture de Formic V2 Flash : 185 jetons par seconde sur RTX 5090, 107 sur RTX 3090, 41 sur RTX 3060, 36 sur RTX 3060 Ti" loading="lazy" style="display:block; width:100%; height:auto; background:#fff"></a><figcaption style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:12px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.04em; line-height:1.45; color:#4A3B3A"><span style="max-width:80ch">Vitesse d’écriture de Formic V2 Flash selon la carte graphique, et contexte maximal de chaque carte.</span><a href="assets/formic-v2-flash-vitesse-cartes-fr.jpg" style="white-space:nowrap">Ouvrir en grand ↗</a></figcaption></figure>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:24px 48px; margin-top:clamp(64px,8vw,110px); align-items:start">
+      <div style="display:flex; flex-direction:column; gap:18px">
+        <h3 style="margin:0; font-size:clamp(22px,2.6vw,36px); font-weight:900; letter-spacing:-.04em; line-height:1.02; text-wrap:balance">Installer Nest.</h3>
+        <p style="margin:0; font-size:16px; line-height:1.55; max-width:52ch; color:#1B1416; text-wrap:pretty">Il faut une carte graphique NVIDIA, sous Windows (avec WSL 2) ou Linux. Nest est en bêta ; la version Mac arrive très bientôt. Au premier lancement, formic serve télécharge Formic V2 Flash depuis Hugging Face.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px">
+          <a href="https://github.com/Ulycorp/Formic-Nest" style="background:#C4F04D; color:#1B1416; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Nest sur GitHub ↗</a>
+          <a href="https://huggingface.co/Ulycorp/Formic-V2-Flash" style="background:#1B1416; color:#F2ECE0; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Formic V2 Flash sur Hugging Face ↗</a>
         </div>
-      </article>
+      </div>
+      <pre style="margin:0; background:#1B1416; color:#F2ECE0; padding:22px 24px; overflow-x:auto; font-family:'Geist Mono',monospace; font-size:14px; line-height:1.7; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px)"><code>git clone https://github.com/Ulycorp/Formic-Nest.git
+cd Formic-Nest
+sh native/build.sh &amp;&amp; pip install -e .
+formic serve</code></pre>
     </div>
   </div>
 </section>
@@ -610,11 +591,11 @@ const STEPS = [['01','Zones','Each agent works in its own zone.'],['02','Channel
 const CHAIN = [
   {n:'01',k:'Adapter',t:'Partir de modèles ouverts',b:'Formic V1 repose sur Qwen 3.8 27B et conserve l’architecture du modèle de base.'},
   {n:'02',k:'Optimiser',t:'Compresser avec Lumen',b:'Poids groupés sur le réseau E8, erreurs compensées, calibration sur des données variées. Moins de 10 Go.'},
-  {n:'03',k:'Déployer',t:'Exécuter sur notre moteur',b:'C++ et CUDA, sur CPU et GPU NVIDIA, avec le MTP pour accélérer la génération.'},
+  {n:'03',k:'Déployer',t:'Exécuter sur Nest',b:'Notre moteur d’inférence, en C++ et CUDA, sur CPU et GPU NVIDIA, avec le MTP pour accélérer la génération.'},
   {n:'04',k:'Intégrer',t:'Mettre au travail',b:'Intégrer les modèles dans les produits Ulycorp, notamment Yoovi et Uly.'}
 ];
-const NAV = [['flash','V2 Flash'],['v15','V1.5'],['results','V1'],['lumen','Lumen'],['engine','Moteur'],['chain','Chaîne'],['uly','Uly × Formic'],['roadmap','Suite']];
-const LAYERS = {top:'00 · SURFACE',flash:'01 · V2 FLASH',v15:'02 · V1.5',results:'03 · V1',lumen:'04 · LUMEN',engine:'05 · MOTEUR',chain:'06 · CHAÎNE',uly:'07 · ULY',roadmap:'08 · SUITE',bedrock:'09 · SOCLE'};
+const NAV = [['flash','V2 Flash'],['v15','V1.5'],['results','V1'],['lumen','Lumen'],['engine','Nest'],['chain','Chaîne'],['uly','Uly × Formic'],['roadmap','Suite']];
+const LAYERS = {top:'00 · SURFACE',flash:'01 · V2 FLASH',v15:'02 · V1.5',results:'03 · V1',lumen:'04 · LUMEN',engine:'05 · NEST',chain:'06 · CHAÎNE',uly:'07 · ULY',roadmap:'08 · SUITE',bedrock:'09 · SOCLE'};
 
 function makeEdge(seed){
   let s = seed; const r = () => { s = (s*16807) % 2147483647; return s/2147483647; };
@@ -628,7 +609,7 @@ class Component extends DCLogic {
   edges = { lumen:makeEdge(3), engine:makeEdge(17), castes:makeEdge(29), uly:makeEdge(41), road:makeEdge(53), bed:makeEdge(71) };
   tunnelRef = React.createRef(); antRef = React.createRef(); antSpriteRef = React.createRef();
   lumenRef = React.createRef(); walkRef = React.createRef(); walkSkyRef = React.createRef(); walkHillsRef = React.createRef(); walkTreesRef = React.createRef(); walkMidRef = React.createRef(); walkGroundRef = React.createRef(); walkFrontRef = React.createRef(); lumenSrcRef = React.createRef(); lumenNoRef = React.createRef(); lumenYesRef = React.createRef(); lgroupRef = React.createRef(); ldriftRef = React.createRef(); ldriftAltRef = React.createRef();
-  c3090Ref = React.createRef(); c3080Ref = React.createRef(); dirtRef = React.createRef(); maxS = 0;
+  c3090Ref = React.createRef(); c3080Ref = React.createRef(); nestCanvasRef = React.createRef(); dirtRef = React.createRef(); maxS = 0;
   vis = {}; lastY = 0; dir = 1; mtpPos = 0; mtpStep = 0; mtpPhase = 0;
 
   componentDidMount(){
@@ -640,12 +621,12 @@ class Component extends DCLogic {
     this.visT = setInterval(this.checkVis, 400);
     setTimeout(() => this.buildTunnel(), 300);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(() => this.buildTunnel(), 120));
-    setTimeout(() => { this.lumenSetup(); this.checkVis(); this.walkSetup(); }, 60);
+    setTimeout(() => { this.lumenSetup(); this.nestSetup(); this.checkVis(); this.walkSetup(); }, 60);
   }
   componentWillUnmount(){
     window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll);
     clearInterval(this.visT); clearTimeout(this.mtpTimer); clearTimeout(this.ulyTimer);
-    clearInterval(this.lumenT); cancelAnimationFrame(this.lanesRaf);
+    clearInterval(this.lumenT); cancelAnimationFrame(this.lanesRaf); cancelAnimationFrame(this.nestRaf);
   }
 
   onResize = () => {
@@ -667,6 +648,7 @@ class Component extends DCLogic {
       if (k==='lumen' && !this.lumenStarted){ this.lumenStarted = true; setTimeout(() => this.lumenStart(), 300); }
       if (k==='mtp') this.mtpRun();
       if (k==='lanes') this.lanesRun();
+      if (k==='nest') this.nestRun();
     });
   };
 
@@ -789,6 +771,85 @@ class Component extends DCLogic {
   }
 
 
+  // ---- Nest: a pixel cut-away of the ant nest that runs the models (224 x 96 logical pixels, 12 frames per second).
+  // The prompt comes in from the surface, is read by blocks, draws on the store of experts (8 lit per token), is written out
+  // one or two tokens per pass (MTP) and goes back up to the surface.
+  nestSetup(){
+    const cv = this.nestCanvasRef.current; if (!cv || this.N) return;
+    const W = 224, H = 96, G = 10; cv.width = W; cv.height = H;
+    let seed = 23; const rnd = () => { seed = (seed*16807) % 2147483647; return seed/2147483647; };
+    const bg = document.createElement('canvas'); bg.width = W; bg.height = H; const c = bg.getContext('2d');
+    const R = (x,y,w,h,col) => { c.fillStyle = col; c.fillRect(Math.round(x),Math.round(y),w,h); };
+    R(0,0,W,G,'#F2ECE0');
+    for (let y=G;y<H;y++){ const t = (y-G)/(H-G); R(0,y,W,1, t < .34 ? '#B8714A' : t < .68 ? '#A5653F' : '#8C5A3C'); }
+    for (let i=0;i<620;i++) R(Math.floor(rnd()*W), G + 2 + Math.floor(rnd()*(H-G-2)), 1 + Math.floor(rnd()*2), 1, rnd() < .5 ? '#C98A5E' : '#6E4430');
+    for (let x=0;x<W;x++){ if (Math.abs(x-24) < 10 || Math.abs(x-214) < 10) continue; const h = 1 + Math.floor(rnd()*3); R(x, G-h, 1, h, rnd() < .5 ? '#56731F' : '#3F5A1A'); }
+    const mound = (cx) => { for (let k=0;k<4;k++) R(cx-9+k*2, G-1-k, 18-k*4, 1, k%2 ? '#A5653F' : '#B8714A'); };
+    mound(24); mound(214);
+    const carve = (pts, wd, col) => { for (let i=1;i<pts.length;i++){ const [x0,y0] = pts[i-1], [x1,y1] = pts[i]; const n = Math.max(1, Math.abs(x1-x0), Math.abs(y1-y0));
+      for (let s=0;s<=n;s++) R(x0 + (x1-x0)*s/n - (wd>>1), y0 + (y1-y0)*s/n - (wd>>1), wd, wd, col); } };
+    const room = (cx,cy,rx,ry,col) => { for (let y=-ry;y<=ry;y++){ const w = Math.round(rx*Math.sqrt(1 - (y*y)/(ry*ry))); R(cx-w, cy+y, 2*w+1, 1, col); } };
+    const ROOMS = [[58,38,24,9],[124,70,26,11],[188,38,20,9]];
+    const TUNNELS = [[[24,G-1],[24,38],[34,38]], [[80,40],[90,40],[90,70],[98,70]], [[150,70],[160,70],[160,38],[168,38]], [[206,38],[214,38],[214,G-1]]];
+    TUNNELS.forEach(p => carve(p, 7, '#5E3A27')); ROOMS.forEach(([x,y,a,b]) => room(x,y,a+1,b+1,'#5E3A27'));
+    TUNNELS.forEach(p => carve(p, 5, '#3A2318')); ROOMS.forEach(([x,y,a,b]) => room(x,y,a,b,'#3A2318'));
+    ROOMS.forEach(([x,y,a,b]) => R(x-a+3, y+b, 2*a-5, 1, '#4A2C1E'));
+    const leaves = []; for (let r=0;r<3;r++) for (let k=0;k<13;k++) leaves.push([106 + k*3, 77 - r*3]);
+    const ant = (path, speed, carry, off) => { let L = 0; for (let i=1;i<path.length;i++) L += Math.abs(path[i][0]-path[i-1][0]) + Math.abs(path[i][1]-path[i-1][1]); return {path, L, s: off*L, speed, carry}; };
+    const IN = [[2,6],[24,6],[24,38],[44,38]], DOWN = [[76,40],[90,40],[90,70],[104,70]], UP = [[146,70],[160,70],[160,38],[172,38]], OUT = [[200,38],[214,38],[214,6],[222,6]];
+    const READ = [[40,36],[76,36],[40,36]], STORE = [[104,64],[146,64],[104,64]];
+    const ants = [ant(IN,9,'tok',0), ant(IN,9,'tok',.34), ant(IN,9,'tok',.68), ant(READ,6,null,0), ant(READ,6,'tok',.55),
+                  ant(DOWN,8,'tok',.1), ant(DOWN,8,'tok',.6), ant(STORE,5,'leaf',.2), ant(STORE,5,null,.7),
+                  ant(UP,8,'leaf',.25), ant(UP,8,'leaf',.75), ant(OUT,9,'out2',.15), ant(OUT,9,'out',.65)];
+    this.N = {W, H, bg, tick:0, ants, leaves, lit:[3,8,14,19,22,27,31,36], out:5, fresh:2, wstep:0};
+    this.nestDraw();
+  }
+  nestStep(dt){
+    const N = this.N; N.tick++;
+    N.ants.forEach(a => { a.s += a.speed*dt; if (a.s > a.L) a.s -= a.L; });
+    if (N.tick % 6 === 0){ N.lit = []; while (N.lit.length < 8){ const k = Math.floor(Math.random()*N.leaves.length); if (N.lit.indexOf(k) < 0) N.lit.push(k); } }
+    if (N.tick % 9 === 0){ if (N.out >= 11){ N.out = 0; N.fresh = 0; } else { const add = [2,1,2,2,1,2][N.wstep++ % 6]; N.fresh = Math.min(add, 11 - N.out); N.out += N.fresh; } }
+  }
+  nestDraw(){
+    const N = this.N, cv = this.nestCanvasRef.current; if (!N || !cv) return;
+    const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(N.bg, 0, 0);
+    const R = (x,y,w,h,col) => { c.fillStyle = col; c.fillRect(x,y,w,h); };
+    const blk = Math.floor(N.tick / 8) % 3;                         // the block being read
+    for (let r=0;r<2;r++) for (let k=0;k<12;k++) R(40 + k*3, 43 - r*3, 2, 2, Math.floor(k/4) === blk ? '#C4F04D' : '#F2ECE0');
+    N.leaves.forEach((p,i) => R(p[0], p[1], 2, 2, N.lit.indexOf(i) >= 0 ? '#C4F04D' : (i % 3 ? '#3F5A1A' : '#56731F')));
+    for (let i=0;i<N.out;i++) R(172 + i*3, 43, 2, 2, i >= N.out - N.fresh ? '#C4F04D' : '#F2ECE0');
+    const BODY = ['......##', '.##..##.', '#######.'], LEGS = ['..#.#.#.', '.#.#.#..'];
+    N.ants.forEach((a,idx) => {
+      let s = a.s, x = a.path[0][0], y = a.path[0][1], dir = 'r';
+      for (let i=1;i<a.path.length;i++){ const [x0,y0] = a.path[i-1], [x1,y1] = a.path[i]; const l = Math.abs(x1-x0) + Math.abs(y1-y0);
+        dir = x1 > x0 ? 'r' : x1 < x0 ? 'l' : y1 > y0 ? 'd' : 'u';
+        if (s <= l || i === a.path.length-1){ const f = l ? Math.min(1, s/l) : 0; x = x0 + (x1-x0)*f; y = y0 + (y1-y0)*f; break; } s -= l; }
+      const rows = BODY.concat([LEGS[((N.tick + idx) >> 1) & 1]]), hz = dir === 'r' || dir === 'l';
+      const x0 = Math.round(x - (hz ? 4 : 2)), y0 = Math.round(y - (hz ? 2 : 4));
+      for (let j=0;j<4;j++) for (let i=0;i<8;i++){ if (rows[j][i] !== '#') continue;
+        const X = dir === 'r' ? i : dir === 'l' ? 7-i : dir === 'd' ? 3-j : j, Y = dir === 'r' || dir === 'l' ? j : dir === 'd' ? i : 7-i;
+        R(x0+X, y0+Y, 1, 1, (i === 1 && j === 1) ? '#5A4446' : '#1B1416'); }
+      if (a.carry){
+        const col = a.carry === 'leaf' ? '#7FA83A' : a.carry === 'tok' ? '#F2ECE0' : '#C4F04D';
+        const cx = dir === 'r' ? x0+5 : dir === 'l' ? x0+1 : x0+1, cy = dir === 'd' ? y0+8 : y0-2;
+        R(cx, cy, 2, 2, col);
+        if (a.carry === 'out2') R(dir === 'l' ? cx+2 : cx-2, cy, 2, 2, '#C4F04D');
+      }
+    });
+  }
+  nestRun(){
+    if (!this.N || this.nestRaf) return;
+    if (this.reduced){ this.nestDraw(); return; }
+    let last = performance.now(), acc = 0;
+    const loop = (t) => {
+      if (!this.vis.nest){ this.nestRaf = null; return; }
+      acc += Math.min(0.25, (t - last)/1000); last = t;
+      if (acc >= 1/12){ this.nestStep(1/12); acc -= 1/12; if (acc > 1/12) acc = 0; this.nestDraw(); }
+      this.nestRaf = requestAnimationFrame(loop);
+    };
+    this.nestRaf = requestAnimationFrame(loop);
+  }
+
   // ---- Lumen figure
   lumenSetup(){ this.lumenDraw(); } lumenReadout(){}
   lumenStart(){ this.lumenDraw(); }
@@ -873,7 +934,7 @@ class Component extends DCLogic {
       walkRef: this.walkRef, walkSkyRef: this.walkSkyRef, walkHillsRef: this.walkHillsRef, walkTreesRef: this.walkTreesRef, walkMidRef: this.walkMidRef, walkGroundRef: this.walkGroundRef, walkFrontRef: this.walkFrontRef, lumenSrcRef: this.lumenSrcRef, lumenNoRef: this.lumenNoRef, lumenYesRef: this.lumenYesRef,
       lumenLevels: [2,4,8].map(n => ({n, pressed: st.lumenLv===n ? 'true' : 'false', bg: st.lumenLv===n ? '#1B1416' : 'transparent', fg: st.lumenLv===n ? '#F2ECE0' : '#1B1416', pick: () => this.setState({lumenLv:n}, () => this.lumenDraw())})),
       lumenBits: Math.log2(st.lumenLv) + (st.lumenLv===2 ? ' bit par pixel' : ' bits par pixel'),
-c3090Ref: this.c3090Ref, c3080Ref: this.c3080Ref,
+c3090Ref: this.c3090Ref, c3080Ref: this.c3080Ref, nestCanvasRef: this.nestCanvasRef,
       mtpTokens: tokBase.concat(tokDraft), mtpInfo: st.mtpInfo,
       codeTags: ['génie logiciel','flux agentiques','usage d’outils','code'],
       genTags: ['minimal footprint','broad capabilities','educational assistance'],
