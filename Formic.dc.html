@@ -67,9 +67,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
   <div style="flex:1; display:flex; flex-direction:column; width:100%; max-width:1440px; box-sizing:border-box; margin:0 auto; padding:120px clamp(44px,9vw,140px) 0">
     <div style="display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#4A3B3A">
       <span>Modèle d’IA développé par Ulycorp</span>
-      <a href="https://huggingface.co/Ulycorp/Formic-V2-Flash" style="background:#C4F04D; color:#1B1416; text-transform:none; letter-spacing:0; font-weight:800; font-size:14px; text-decoration:none; padding:8px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Formic V2 Flash sur Hugging Face ↗</a><a href="https://github.com/Ulycorp/Formic-Nest" style="background:#1B1416; color:#F2ECE0; text-transform:none; letter-spacing:0; font-weight:800; font-size:14px; text-decoration:none; padding:8px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Nest sur GitHub ↗</a>
+      <a href="https://huggingface.co/Ulycorp/Formic-V2-Flash" style="background:#C4F04D; color:#1B1416; text-transform:none; letter-spacing:0; font-weight:800; font-size:14px; text-decoration:none; padding:8px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Formic V2 Flash sur Hugging Face ↗</a><a href="https://github.com/Ulycorp/Formic-Nest" style="background:#1B1416; color:#F2ECE0; text-transform:none; letter-spacing:0; font-weight:800; font-size:14px; text-decoration:none; padding:8px 12px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Nest sur GitHub ↗</a><span style="text-transform:none; letter-spacing:0; font-weight:800; font-size:14px; color:#1B1416; box-shadow:inset 0 0 0 2px #1B1416; padding:8px 12px">Nouveau : Nest est compatible Mac (Apple Silicon)</span>
     </div>
-    <div style="position:relative; align-self:flex-start; margin-top:7vh; font-size:clamp(104px,21.5vw,350px)">
+    <div style="position:relative; align-self:flex-start; margin-top:3vh; font-size:clamp(84px,16.5vw,270px)">
       <h1 style="margin:0; font-size:1em; font-weight:900; line-height:.82; letter-spacing:-.065em">Formic</h1>
       <button onClick="{{heroAntClick}}" aria-label="Dire bonjour à la fourmi Formic" style="position:absolute; left:1.14em; top:-.058em; width:.52em; height:.3033em; padding:0; border:0; background:none; cursor:pointer">
         <span style="display:block; width:100%; height:100%; animation:{{hopAnim}}">
@@ -80,14 +80,35 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
         </sc-if>
       </button>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:28px 72px; margin-top:6vh; align-items:end">
-      <p style="margin:0; font-size:clamp(30px,3.4vw,48px); font-weight:800; line-height:1.02; letter-spacing:-.035em; text-wrap:balance">Des modèles compacts, une IA accessible et souveraine.</p>
-      <div style="display:flex; flex-direction:column; gap:14px; max-width:48ch">
-        <p style="margin:0; font-size:18px; line-height:1.5; color:#2E2426; text-wrap:pretty">Formic est notre programme de développement de modèles d’intelligence artificielle chez Ulycorp. Notre objectif est de réunir qualité, rapidité et maîtrise des coûts, pour rendre la souveraineté accessible aussi bien dans les entreprises que par les particuliers.</p>
-        <p style="margin:0; font-size:15px; line-height:1.55; color:#4A3B3A; text-wrap:pretty">Notre modèle phare, Formic V2 Flash, porte Qwen4-35B-A3B en 14 Go et obtient les mêmes scores que le modèle d’origine sur GPQA Diamond et MMMU-Pro. Il s’appuie sur Formic V1, construite sur Qwen 3.8 27B avec notre propre recette de quantification et notre propre moteur d’inférence, et sur Formic V1.5, notre première adaptation à un modèle à mélange d’experts.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:28px 56px; margin-top:4vh; align-items:flex-start">
+      <p style="flex:1 1 300px; margin:0; font-size:clamp(30px,3vw,44px); font-weight:800; line-height:1.02; letter-spacing:-.035em; text-wrap:balance">Des modèles compacts, une IA accessible et souveraine.</p>
+      <div role="group" aria-label="Installer Nest et lancer Formic V2 Flash" style="flex:1.7 1 min(100%,520px); min-width:0; box-sizing:border-box; background:#1B1416; color:#F2ECE0; padding:20px clamp(16px,2vw,24px); clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))">
+        <div style="display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between">
+          <span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#E7D5B1">1 · Installer Nest depuis GitHub</span>
+          <div role="group" aria-label="Votre système" style="display:flex; gap:6px; flex-wrap:wrap">
+            <sc-for list="{{osTabs}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="border:0; cursor:pointer; background:{{o.bg}}; color:{{o.fg}}; box-shadow:inset 0 0 0 2px #F2ECE0; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:700; font-size:12px; padding:6px 10px">{{o.label}}</button></sc-for>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; margin-top:12px; background:#2E2426; padding:12px 14px">
+          <code style="flex:1 1 260px; min-width:0; font-family:'Geist Mono',monospace; font-size:13px; line-height:1.65; color:#C4F04D; overflow-wrap:anywhere">{{installCmd}}</code>
+          <button type="button" onClick="{{copyInstall}}" aria-label="Copier la commande d’installation" style="flex:none; border:0; cursor:pointer; background:#C4F04D; color:#1B1416; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:700; font-size:13px; padding:7px 12px; min-width:84px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">{{installCopyLabel}}</button>
+        </div>
+        <p style="margin:8px 0 0; font-size:13px; line-height:1.5; color:#E7D5B1">{{prereq}}</p>
+        <div style="margin-top:16px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#E7D5B1">2 · Télécharger, calibrer, tester</div>
+        <div style="margin-top:4px">
+          <sc-for list="{{heroCmds}}" as="c" hint-placeholder-count="4"><div style="display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; padding:7px 0; box-shadow:inset 0 -1px 0 #4A3B3A">
+            <code style="flex:1 1 230px; min-width:0; font-family:'Geist Mono',monospace; font-size:13px; line-height:1.5; overflow-wrap:anywhere">{{c.cmd}}</code>
+            <span style="flex:1 1 200px; font-size:13px; line-height:1.4; color:#E7D5B1">{{c.text}}</span>
+            <button type="button" onClick="{{c.copy}}" aria-label="{{c.aria}}" style="flex:none; border:0; cursor:pointer; background:#C4F04D; color:#1B1416; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:700; font-size:13px; padding:7px 12px; min-width:84px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))">{{c.label}}</button>
+          </div></sc-for>
+        </div>
       </div>
     </div>
-    <div style="flex:1; min-height:90px"></div>
+    <div style="display:flex; flex-wrap:wrap; gap:14px 56px; margin-top:6vh">
+      <p style="flex:1 1 340px; max-width:60ch; margin:0; font-size:18px; line-height:1.5; color:#2E2426; text-wrap:pretty">Formic est notre programme de développement de modèles d’intelligence artificielle chez Ulycorp. Notre objectif est de réunir qualité, rapidité et maîtrise des coûts, pour rendre la souveraineté accessible aussi bien dans les entreprises que par les particuliers.</p>
+        <p style="flex:1 1 340px; max-width:60ch; margin:0; font-size:15px; line-height:1.55; color:#4A3B3A; text-wrap:pretty">Notre modèle phare, Formic V2 Flash, porte Qwen4-35B-A3B en 14 Go et obtient les mêmes scores que le modèle d’origine sur GPQA Diamond et MMMU-Pro. Il s’appuie sur Formic V1, construite sur Qwen 3.8 27B avec notre propre recette de quantification et notre propre moteur d’inférence, et sur Formic V1.5, notre première adaptation à un modèle à mélange d’experts.</p>
+    </div>
+    <div style="flex:1; min-height:56px"></div>
     <a href="#flash" style="align-self:flex-end; display:flex; gap:10px; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; margin-bottom:20px">Descendre <span style="display:inline-block; animation:bob 1.2s steps(2) infinite">↓</span></a>
   </div>
   <div aria-hidden="true" style="position:relative; height:42px">
@@ -143,7 +164,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
     </div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:32px 64px; margin-top:28px; align-items:start">
       <h2 style="margin:0; font-size:clamp(26px,4.4vw,68px); font-weight:900; line-height:.94; letter-spacing:-.045em; hyphens:none; overflow-wrap:normal; text-wrap:balance">Nest, notre moteur d’inférence.</h2>
-      <p style="margin:0; font-size:17px; line-height:1.55; max-width:52ch; box-sizing:border-box; background:#F2ECE0; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px); text-wrap:pretty">Nest fait tourner les modèles Formic sur votre propre carte graphique. Son nom veut dire « nid » : c’est là que vit et travaille la colonie. Nous l’avons écrit en C++ et CUDA en même temps que notre recette de quantification, pour qu’un modèle de 35 milliards de paramètres tienne et réponde vite sur une seule carte grand public. Il est open source, sous licence Apache 2.0.</p>
+      <p style="margin:0; font-size:17px; line-height:1.55; max-width:52ch; box-sizing:border-box; background:#F2ECE0; padding:26px 30px; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px); text-wrap:pretty">Nest fait tourner les modèles Formic sur votre propre carte graphique. Son nom veut dire « nid » : c’est là que vit et travaille la colonie. Nous l’avons écrit en C++ et CUDA, puis porté sur Mac avec Metal, en même temps que notre recette de quantification, pour qu’un modèle de 35 milliards de paramètres tienne et réponde vite sur une seule carte grand public. Il est open source, sous licence Apache 2.0.</p>
     </div>
 
     <figure data-io="nest" role="img" aria-label="Coupe animée d’une fourmilière en pixel art. Les fourmis font entrer le prompt dans le nid, le lisent par blocs, puisent dans la réserve d’experts, écrivent la réponse et la remontent à la surface." style="margin:clamp(48px,6vw,80px) 0 0; background:#F2ECE0; padding:clamp(8px,1.4vw,16px); clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px)">
@@ -169,7 +190,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:24px 48px; margin-top:clamp(64px,8vw,110px); align-items:start">
       <div style="display:flex; flex-direction:column; gap:18px">
         <h3 style="margin:0; font-size:clamp(22px,2.6vw,36px); font-weight:900; letter-spacing:-.04em; line-height:1.02; text-wrap:balance">Installer Nest.</h3>
-        <p style="margin:0; font-size:16px; line-height:1.55; max-width:52ch; color:#1B1416; text-wrap:pretty">Il faut une carte graphique NVIDIA, sous Windows (avec WSL 2) ou Linux. Nest est en bêta ; la version Mac arrive très bientôt. Au premier lancement, formic serve télécharge Formic V2 Flash depuis Hugging Face.</p>
+        <p style="margin:0; font-size:16px; line-height:1.55; max-width:52ch; color:#1B1416; text-wrap:pretty">Il faut une carte graphique NVIDIA sous Windows (avec WSL 2) ou Linux, ou un Mac Apple Silicon (M1 ou plus récent). Nest est en bêta. Au premier lancement, formic serve télécharge Formic V2 Flash depuis Hugging Face.</p>
         <div style="display:flex; flex-wrap:wrap; gap:12px">
           <a href="https://github.com/Ulycorp/Formic-Nest" style="background:#C4F04D; color:#1B1416; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Nest sur GitHub ↗</a>
           <a href="https://huggingface.co/Ulycorp/Formic-V2-Flash" style="background:#1B1416; color:#F2ECE0; text-decoration:none; font-weight:800; font-size:16px; padding:14px 20px; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px)">Formic V2 Flash sur Hugging Face ↗</a>
@@ -177,7 +198,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #C4F04D;outline-offset:3p
       </div>
       <pre style="margin:0; background:#1B1416; color:#F2ECE0; padding:22px 24px; overflow-x:auto; font-family:'Geist Mono',monospace; font-size:14px; line-height:1.7; clip-path:polygon(0 16px,8px 16px,8px 8px,16px 8px,16px 0,calc(100% - 16px)"><code>git clone https://github.com/Ulycorp/Formic-Nest.git
 cd Formic-Nest
-sh native/build.sh &amp;&amp; pip install -e .
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+sh native/build.sh        # Mac : sh native/build_mac.sh
+pip install -e .
 formic serve</code></pre>
     </div>
   </div>
@@ -592,7 +615,7 @@ const STEPS = [['01','Zones','Each agent works in its own zone.'],['02','Channel
 const CHAIN = [
   {n:'01',k:'Adapter',t:'Partir de modèles ouverts',b:'Formic V1 repose sur Qwen 3.8 27B et conserve l’architecture du modèle de base.'},
   {n:'02',k:'Optimiser',t:'Compresser avec Lumen',b:'Poids groupés sur le réseau E8, erreurs compensées, calibration sur des données variées. Moins de 10 Go.'},
-  {n:'03',k:'Déployer',t:'Exécuter sur Nest',b:'Notre moteur d’inférence, en C++ et CUDA, sur CPU et GPU NVIDIA, avec le MTP pour accélérer la génération.'},
+  {n:'03',k:'Déployer',t:'Exécuter sur Nest',b:'Notre moteur d’inférence, en C++, sur CPU, GPU NVIDIA (CUDA) et Mac Apple Silicon (Metal), avec le MTP pour accélérer la génération.'},
   {n:'04',k:'Intégrer',t:'Mettre au travail',b:'Intégrer les modèles dans les produits Ulycorp, notamment Yoovi et Uly.'}
 ];
 const NAV = [['flash','V2 Flash'],['engine','Nest'],['v15','V1.5'],['results','V1'],['lumen','Lumen'],['chain','Chaîne'],['uly','Uly × Formic'],['roadmap','Suite']];
@@ -605,8 +628,13 @@ function makeEdge(seed){
   return out;
 }
 
+const INSTALL = {"linux": "git clone https://github.com/Ulycorp/Formic-Nest.git && cd Formic-Nest && python3 -m venv .venv && source .venv/bin/activate && sh native/build.sh && pip install -e .", "mac": "git clone https://github.com/Ulycorp/Formic-Nest.git && cd Formic-Nest && python3.12 -m venv .venv && source .venv/bin/activate && sh native/build_mac.sh && pip install -e ."};
+const PREREQ = {"linux": "Il faut une carte NVIDIA (12 Go ou plus), git, g++, python3-venv et environ 80 Go de disque libre.", "mac": "Il faut un Mac Apple Silicon (M1 ou plus récent), environ 80 Go de disque libre et, une seule fois : xcode-select --install puis brew install python@3.12 git."};
+const OS_TABS = [["linux", "Linux · Windows (WSL 2)"], ["mac", "macOS"]];
+const HERO_CMDS = [["formic pull formic-v2-flash", "Télécharger le modèle (24,6 Go)"], ["formic tune", "Calibrer sur votre machine (5 à 20 min, une fois)"], ["formic chat", "Tester dans le terminal"], ["formic serve", "Servir une API compatible OpenAI"]];
+
 class Component extends DCLogic {
-  state = { bubble:-1, hop:0, wide:true, navWide:true, active:'top', klOn:false, step:0, committed:[], drafts:[], mtpInfo:'En attente…', lumenComp:true, lumenRunning:false, lumenDone:false, lumenK:0, lumenLv:4 };
+  state = { os:'linux', copied:'', bubble:-1, hop:0, wide:true, navWide:true, active:'top', klOn:false, step:0, committed:[], drafts:[], mtpInfo:'En attente…', lumenComp:true, lumenRunning:false, lumenDone:false, lumenK:0, lumenLv:4 };
   edges = { lumen:makeEdge(3), engine:makeEdge(17), castes:makeEdge(29), uly:makeEdge(41), road:makeEdge(53), bed:makeEdge(71) };
   tunnelRef = React.createRef(); antRef = React.createRef(); antSpriteRef = React.createRef();
   lumenRef = React.createRef(); walkRef = React.createRef(); walkSkyRef = React.createRef(); walkHillsRef = React.createRef(); walkTreesRef = React.createRef(); walkMidRef = React.createRef(); walkGroundRef = React.createRef(); walkFrontRef = React.createRef(); lumenSrcRef = React.createRef(); lumenNoRef = React.createRef(); lumenYesRef = React.createRef(); lgroupRef = React.createRef(); ldriftRef = React.createRef(); ldriftAltRef = React.createRef();
@@ -614,6 +642,7 @@ class Component extends DCLogic {
   vis = {}; lastY = 0; dir = 1; mtpPos = 0; mtpStep = 0; mtpPhase = 0;
 
   componentDidMount(){
+    if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2) this.setState({os:'mac'});
     document.documentElement.lang = 'fr';
     this.reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.antImg = new Image(); this.antImg.onload = () => this.lumenDraw(); this.antImg.src = 'assets/ant-walk.png';
@@ -624,7 +653,18 @@ class Component extends DCLogic {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(() => this.buildTunnel(), 120));
     setTimeout(() => { this.lumenSetup(); this.nestSetup(); this.checkVis(); this.walkSetup(); }, 60);
   }
+  copyText = (id, text) => {
+    const done = () => { this.setState({copied:id}); clearTimeout(this.cpT); this.cpT = setTimeout(() => this.setState({copied:''}), 1800); };
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); if (ok) done();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  };
   componentWillUnmount(){
+    clearTimeout(this.cpT);
     window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll);
     clearInterval(this.visT); clearTimeout(this.mtpTimer); clearTimeout(this.ulyTimer);
     clearInterval(this.lumenT); cancelAnimationFrame(this.lanesRaf); cancelAnimationFrame(this.nestRaf);
@@ -914,6 +954,11 @@ class Component extends DCLogic {
       : {t:d.t, bg:'transparent', fg:'#9A2A18', ring:'inset 0 0 0 2px #9A2A18', td:'line-through', op:.6});
     const step = st.step;
     return {
+      osTabs: OS_TABS.map(([id,label]) => ({label, pressed: st.os === id ? 'true' : 'false', bg: st.os === id ? '#F2ECE0' : 'transparent', fg: st.os === id ? '#1B1416' : '#F2ECE0', pick: () => this.setState({os:id, copied:''})})),
+      installCmd: INSTALL[st.os], prereq: PREREQ[st.os],
+      installCopyLabel: st.copied === 'install' ? "Copié ✓" : "Copier",
+      copyInstall: () => this.copyText('install', INSTALL[st.os]),
+      heroCmds: HERO_CMDS.map(([cmd,text],i) => ({cmd, text, aria: "Copier " + cmd, label: st.copied === 'c'+i ? "Copié ✓" : "Copier", copy: () => this.copyText('c'+i, cmd)})),
       antExtraDisplay: st.labelWide ? 'block' : 'none', navLinksDisplay: st.navWide ? 'flex' : 'none',
       navSpacerDisplay: st.navWide ? 'none' : 'block', labelDisplay: st.labelWide ? 'inline' : 'none', lumenH: st.labelWide ? '380px' : '440px',
       navItems: NAV.map(([id,label]) => ({href:'#'+id, label, bg: st.active === id ? '#C4F04D' : 'transparent'})),
